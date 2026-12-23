@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f4">
+  <meta name="theme-color" content="#111614">
   <title>SmartTextile QC — Quality Control</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      --ink: #17231f;
-      --muted: #6d7974;
-      --line: #e3e9e5;
-      --surface: #fff;
-      --canvas: #f5f7f4;
-      --green: #157357;
-      --green-dark: #0e5942;
-      --green-soft: #e9f5ef;
-      --amber: #a96809;
-      --amber-soft: #fff5df;
-      --red: #b63c36;
-      --red-soft: #fff0ee;
-      --shadow: 0 12px 36px rgb(26 47 38 / 6%);
+      color-scheme: dark;
+      --ink: #edf2ef;
+      --muted: #9aa8a0;
+      --line: #2b3731;
+      --surface: #171e1a;
+      --canvas: #101512;
+      --green: #49c18c;
+      --green-dark: #2f9b6c;
+      --green-soft: #18392b;
+      --amber: #f0b858;
+      --amber-soft: #382c18;
+      --red: #f17870;
+      --red-soft: #3a211f;
+      --shadow: 0 16px 40px rgb(0 0 0 / 18%);
       font-family: "DM Sans", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
@@ -48,7 +48,7 @@
     h1, h2, h3, p { margin-top: 0; }
     h1 { margin: 8px 0 7px; font: 800 clamp(28px, 4vw, 40px)/1.15 Manrope, sans-serif; letter-spacing: -1.6px; }
     .hero p { color: var(--muted); margin: 0; max-width: 650px; line-height: 1.6; font-size: 14px; }
-    .hero-note { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; padding: 10px 13px; border-radius: 10px; background: #edf2ee; }
+    .hero-note { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; padding: 10px 13px; border-radius: 10px;     background: #202a24; }
     .hero-note svg { width: 16px; height: 16px; color: var(--green); }
     .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
     .flow-step { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: rgb(255 255 255 / 70%); color: var(--muted); font-size: 12px; font-weight: 600; }
@@ -182,6 +182,79 @@
       .profiles-layout, .inspection-layout { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
+
+    /* Factory Dark surfaces and high-contrast operator controls. */
+    body { background: radial-gradient(ellipse at 50% -20%, #1c2921 0, var(--canvas) 55%); }
+    .shell { max-width: 1440px; padding: 18px 28px 42px; }
+    .topbar { position: sticky; top: 0; z-index: 10; margin: -18px -28px 18px; padding: 13px 28px; border-bottom: 1px solid var(--line); background: rgb(16 21 18 / 94%); backdrop-filter: blur(14px); }
+    .brand-mark { background: #1a3829; color: var(--green); border: 1px solid #315943; }
+    .brand-subtitle { color: #829087; }
+    .local-badge, .status-pill { color: #b8c5bd; background: #1a221e; border-color: #344139; }
+    .local-badge::before { background: var(--green); box-shadow: 0 0 10px rgb(73 193 140 / 45%); }
+    .hero { display: none; }
+    .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+    .flow-step { text-decoration: none; color: #a8b4ad; background: #151c18; border-color: #29352e; padding: 11px 15px; }
+    .flow-step:hover, .flow-step.active { color: var(--ink); border-color: #46765a; background: #1a2920; }
+    .flow-num { width: 27px; height: 27px; color: #d3e6da; background: #263a2d; border: 1px solid #385643; }
+    .section { margin-top: 14px; padding: 21px; border-color: var(--line); background: linear-gradient(145deg, #171e1a, #141a16); box-shadow: var(--shadow); }
+    .section-icon { color: var(--green); background: #1d3125; }
+    .section-description, .helper { color: var(--muted); }
+    .profile-controls, .result-card, .model-panel, .qr-area { background: #131916; border-color: var(--line); }
+    .summary-cell, .qr-card, .kpi { color: var(--ink); background: #1a221e; border-color: var(--line); }
+    .tag { color: #b6d2c0; background: #23332a; }
+    .field, .alert-settings input { color: var(--ink); background: #111713; border-color: #36443b; }
+    .field:focus { outline-color: rgb(73 193 140 / 20%); border-color: #4a9d70; }
+    .file-label, .button { color: #e6eee9; background: #202923; border-color: #3a4940; }
+    .file-label:hover, .button:hover { background: #29362e; border-color: #567461; }
+    .button.primary { color: #0f1913; background: var(--green); border-color: var(--green); }
+    .button.primary:hover { color: #08120c; background: #67d5a2; }
+    .button.reject { color: #ffaaa3; border-color: #6d3935; background: #2e1d1b; }
+    .mode-tabs { background: #101512; border: 1px solid var(--line); }
+    .mode-tab { color: #a5b1aa; }
+    .mode-tab[aria-selected="true"] { color: #e7f2eb; background: #26352c; box-shadow: none; }
+    .upload-box { min-height: 300px; border: 1px dashed #46584c; background: #121915; }
+    .upload-box:hover { border-color: var(--green); }
+    .upload-icon { color: var(--green); background: #1c3325; }
+    .preview { background: #0b100d; }
+    .result-card { min-height: 380px; padding: 22px; }
+    .result-top h3 { font-size: 18px; }
+    .decision-pill { font-size: 12px; padding: 8px 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .prob-label, .prob-value { color: #d2dcd5; }
+    .prob-track { background: #29342d; }
+    .prob-fill { background: var(--green); }
+    .result-description { margin: 18px 0 0; padding: 15px; border: 1px solid #344139; border-radius: 10px; color: #d0dad3; background: #111713; font-size: 13px; line-height: 1.65; }
+    .result-description strong { display: block; margin-bottom: 5px; color: #9eb4a5; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .validation { margin-top: 20px; }
+    .validation-controls .button { min-height: 46px; padding: 11px 14px; font-size: 12px; }
+    .defect-select { min-height: 46px; }
+    .kpi { padding: 18px; }
+    .kpi-value { color: #f1f5f2; font-size: 29px; }
+    .kpi-label svg { color: #8ca397; }
+    .alert-banner { color: #f3cb7e; background: #302614; border-color: #705426; }
+    th { color: #9ca9a1; background: #202923; }
+    td { border-color: #2b3731; }
+    .table-wrap { border-color: #2b3731; }
+    .table-validation { min-width: 235px; }
+    .toast { background: #28382f; }
+    footer { color: #829087; }
+    @media (max-width: 850px) {
+      .shell { padding-inline: 16px; }
+      .topbar { margin-inline: -16px; padding-inline: 16px; }
+      .result-card { min-height: 0; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 12px 11px 30px; }
+      .topbar { margin: -12px -11px 13px; padding: 11px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .local-badge { padding: 7px 9px; font-size: 10px; }
+      .flow { gap: 5px; }
+      .flow-step { gap: 6px; padding: 8px 6px; font-size: 9px; }
+      .flow-num { width: 22px; height: 22px; }
+      .section { padding: 14px; }
+      .upload-box { min-height: 230px; }
+      .validation-controls { display: grid; grid-template-columns: 1fr; }
+      .validation-controls .button, .validation-controls .field { width: 100%; }
+    }
     @media (max-width: 600px) {
       .shell { padding: 19px 14px 38px; }
       .topbar { margin-bottom: 23px; }
@@ -213,6 +286,23 @@
       #qr-print-area .qr-cards { grid-template-columns: repeat(3, 1fr); }
       #qr-print-area .qr-card { min-height: 160px; }
     }
+    .loading-spinner { width: 15px; height: 15px; border: 2px solid rgb(15 25 19 / 30%); border-top-color: #0f1913; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .decision-pill.ok, .table-result.ok { color: #83e0af; }
+    .decision-pill.bad, .table-result.bad { color: #ff9a91; }
+    .decision-pill.review, .table-result.review { color: #f5cd79; }
+    #reference-section, #inspection-section, #dashboard-section { scroll-margin-top: 85px; }
+    #history-body td:nth-child(6) { max-width: 320px; line-height: 1.5; }
+    @media (max-width: 600px) {
+      .shell { padding: 12px 11px 30px; }
+      .topbar { margin: -12px -11px 13px; padding: 11px; }
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow-step { gap: 5px; padding: 8px 5px; font-size: 9px; }
+      .flow-num { width: 22px; height: 22px; }
+      .section { padding: 14px; }
+      .validation-controls { display: grid; grid-template-columns: 1fr; }
+      .validation-controls .button, .validation-controls .field { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -224,54 +314,16 @@
         </div>
         <div><div class="brand-name">SmartTextile QC</div><div class="brand-subtitle">Quality control workspace</div></div>
       </div>
-      <div class="local-badge">Local demo environment</div>
+      <div class="local-badge">Gemini Vision · Secure API</div>
     </header>
 
-    <section class="hero" aria-labelledby="page-title">
-      <div>
-        <div class="eyebrow">Knitwear inspection · Prototype</div>
-        <h1 id="page-title">Quality, made visible.</h1>
-        <p>Inspect every sweater with AI-assisted defect detection, apply customer-specific quality rules, and keep a traceable production record.</p>
-      </div>
-      <div class="hero-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        Images stay in this browser
-      </div>
-    </section>
-
     <nav class="flow" aria-label="Inspection workflow">
-      <div class="flow-step"><span class="flow-num">01</span> Load AI model</div>
-      <div class="flow-step"><span class="flow-num">02</span> Identify reference</div>
-      <div class="flow-step"><span class="flow-num">03</span> Inspect garment</div>
-      <div class="flow-step"><span class="flow-num">04</span> Review &amp; export</div>
+      <a class="flow-step active" href="#reference-section"><span class="flow-num">1</span> Reference / QR</a>
+      <a class="flow-step" href="#inspection-section"><span class="flow-num">2</span> Inspection</a>
+      <a class="flow-step" href="#dashboard-section"><span class="flow-num">3</span> Dashboard &amp; log</a>
     </nav>
 
-    <section class="section" aria-labelledby="model-title">
-      <div class="section-head">
-        <div class="section-title">
-          <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/></svg></span>
-          <div><h2 id="model-title">AI model · Teachable Machine</h2><p class="section-description">Load the local image classifier before starting an inspection.</p></div>
-        </div>
-      </div>
-      <div class="model-panel">
-        <div class="model-status" aria-live="polite">
-          <span id="model-status-icon" class="model-status-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8v4m0 4h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
-          <span><strong id="model-status">Waiting for files</strong><small id="model-detail">Looking for ./model.json and ./metadata.json…</small></span>
-        </div>
-        <div class="model-actions">
-          <label id="model-file-label" class="file-label" for="model-files" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
-            Choose model files
-            <input id="model-files" type="file" multiple accept=".json,.bin,application/json,application/octet-stream">
-          </label>
-          <button id="retry-model" class="button" type="button" hidden>Retry local model</button>
-        </div>
-      </div>
-      <p id="model-error" class="model-error" role="status" hidden></p>
-      <p class="helper" style="margin:10px 0 0">Expected classes: conforme, mancha, furo, costura_aberta. For local model files, serve this folder over HTTP (for example, <code>python -m http.server</code>).</p>
-    </section>
-
-    <section class="section" aria-labelledby="profile-title">
+    <section id="reference-section" class="section" aria-labelledby="profile-title">
       <div class="section-head">
         <div class="section-title">
           <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3z"/><path d="M7 9h.01M10 9h7M7 13h.01M10 13h7M7 17h.01M10 17h4"/></svg></span>
@@ -303,7 +355,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="inspection-title">
+    <section id="inspection-section" class="section" aria-labelledby="inspection-title">
       <div class="section-head">
         <div class="section-title">
           <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span>
@@ -322,7 +374,7 @@
                 <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span>
                 <strong>Drop a sweater image here</strong>
                 <p>Choose a clear, well-lit JPG or PNG photograph.</p>
-                <label class="file-label" for="image-file">Browse image<input id="image-file" type="file" accept="image/*"></label>
+                <label class="file-label" for="image-file">Browse image<input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
               </div>
               <img id="image-preview" class="preview" alt="Selected sweater for inspection">
             </div>
@@ -338,9 +390,9 @@
             </div>
           </div>
           <div class="inspection-buttons">
-            <button id="classify-button" class="button primary" type="button" disabled>
+            <button id="classify-button" class="button primary" type="button" disabled aria-busy="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg>
-              Classify garment
+              Analyze garment
             </button>
             <button id="camera-toggle" class="button" type="button" hidden>Start camera</button>
             <button id="capture-button" class="button" type="button" hidden disabled>Capture frame</button>
@@ -357,13 +409,14 @@
               <span id="decision-pill" class="decision-pill">Waiting</span>
             </div>
             <div id="probabilities" class="probabilities"></div>
+            <p id="result-description" class="result-description" hidden></p>
             <div id="current-validation" class="validation" hidden></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="dashboard-title">
+    <section id="dashboard-section" class="section" aria-labelledby="dashboard-title">
       <div class="section-head">
         <div class="section-title">
           <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/></svg></span>
@@ -392,12 +445,15 @@
       </div>
       <div class="section-head history-head" style="margin:23px 0 12px">
         <div><h2 style="font-size:13px">Inspection history</h2><p class="section-description">Validate pending decisions or copy the event log for Celonis.</p></div>
-        <div class="history-actions"><button id="copy-csv" class="button primary" type="button">Copy CSV</button></div>
+        <div class="history-actions">
+          <button id="download-csv" class="button" type="button">Download CSV</button>
+          <button id="copy-csv" class="button primary" type="button">Copy CSV</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Piece ID</th><th>Timestamp</th><th>Reference</th><th>AI class</th><th>Confidence</th><th>Final decision</th><th>Validated by</th><th>Operator action</th></tr></thead>
-          <tbody id="history-body"><tr><td class="empty-row" colspan="8">No inspections yet. Classify a garment to begin your event log.</td></tr></tbody>
+          <thead><tr><th>Piece ID</th><th>Timestamp</th><th>Reference</th><th>AI class</th><th>Confidence</th><th>Description</th><th>Final decision</th><th>Validated by</th><th>Operator action</th></tr></thead>
+          <tbody id="history-body"><tr><td class="empty-row" colspan="9">No inspections yet. Analyze a garment to begin your event log.</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -405,8 +461,6 @@
   </main>
   <div id="toast" class="toast" role="status"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     (() => {
@@ -419,18 +473,16 @@
         { id: "REF-002", customer: "Customer B", garment: "Cotton cable-knit", defects: ["mancha", "costura_aberta"] },
         { id: "REF-003", customer: "Customer C", garment: "Cashmere V-neck", defects: ["furo", "costura_aberta"] }
       ];
-      const state = { model: null, inspections: [], activeSource: null, stream: null, currentPieceId: null, loading: false };
+      const state = { inspections: [], activeSource: null, stream: null, currentPieceId: null, loading: false };
       const byId = id => document.getElementById(id);
       const el = {
-        modelStatus: byId("model-status"), modelDetail: byId("model-detail"), modelIcon: byId("model-status-icon"),
-        modelFiles: byId("model-files"), modelFileLabel: byId("model-file-label"), retryModel: byId("retry-model"), modelError: byId("model-error"),
         reference: byId("reference-select"), customer: byId("profile-customer"), garment: byId("profile-garment"), profileDefects: byId("profile-defects"),
         autoThreshold: byId("auto-threshold"), reviewThreshold: byId("review-threshold"), alertThreshold: byId("alert-threshold"),
         uploadTab: byId("upload-tab"), cameraTab: byId("camera-tab"), uploadPanel: byId("upload-panel"), cameraPanel: byId("camera-panel"),
         uploadContent: byId("upload-content"), imageFile: byId("image-file"), imagePreview: byId("image-preview"), video: byId("camera-video"), canvas: byId("capture-canvas"),
         classify: byId("classify-button"), cameraToggle: byId("camera-toggle"), capture: byId("capture-button"), cameraStatus: byId("camera-status"),
         resultEmpty: byId("result-empty"), resultContent: byId("result-content"), resultClass: byId("result-class"), resultMeta: byId("result-meta"),
-        decision: byId("decision-pill"), probabilities: byId("probabilities"), validation: byId("current-validation"),
+        decision: byId("decision-pill"), probabilities: byId("probabilities"), description: byId("result-description"), validation: byId("current-validation"),
         history: byId("history-body"), toast: byId("toast")
       };
 
@@ -461,85 +513,29 @@
         el.profileDefects.innerHTML = profile.defects.map(defect => `<span class="tag">${defect}</span>`).join("");
       }
 
-      function setModelStatus(loaded, detail) {
-        el.modelStatus.textContent = loaded ? "Model loaded" : "Waiting for files";
-        el.modelDetail.textContent = detail;
-        el.modelIcon.classList.toggle("ready", loaded);
-        el.modelFileLabel.hidden = loaded;
-        el.retryModel.hidden = loaded;
-        if (loaded) {
-          el.modelError.hidden = true;
-          el.modelError.textContent = "";
-        }
-        updateClassifyButton();
-      }
-
       function updateClassifyButton() {
-        el.classify.disabled = !state.model || !state.activeSource || state.loading;
-        el.classify.textContent = state.loading ? "Classifying…" : "Classify garment";
+        el.classify.disabled = !state.activeSource || state.loading;
+        el.classify.setAttribute("aria-busy", String(state.loading));
+        el.classify.innerHTML = state.loading
+          ? '<span class="loading-spinner" aria-hidden="true"></span> Analyzing with Gemini…'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg> Analyze garment';
       }
 
-      async function loadLocalModel() {
-        if (!window.tmImage) {
-          setModelStatus(false, "TensorFlow.js / Teachable Machine could not be loaded. Check your internet connection, then retry or load the files manually.");
-          el.modelError.textContent = "The model libraries are unavailable. Check your internet connection and retry.";
-          el.modelError.hidden = false;
-          return;
-        }
-        state.loading = true;
-        el.modelError.hidden = true;
-        setModelStatus(false, "Loading local model files…");
-        try {
-          state.model = await tmImage.load("./model.json", "./metadata.json");
-          setModelStatus(true, "Loaded from ./model.json and ./metadata.json");
-          el.modelError.hidden = true;
-        } catch (error) {
-          state.model = null;
-          setModelStatus(false, "Local model unavailable. Choose model.json, metadata.json and weights.bin to load manually.");
-          el.modelError.textContent = "Local model not found or could not be loaded. Upload all three files, or serve this folder over HTTP.";
-          el.modelError.hidden = false;
-        } finally {
-          state.loading = false;
-          updateClassifyButton();
-        }
-      }
-
-      async function loadManualModel(files) {
-        const fileList = Array.from(files);
-        const modelFile = fileList.find(file => file.name.toLowerCase() === "model.json");
-        const metadataFile = fileList.find(file => file.name.toLowerCase() === "metadata.json");
-        const weightsFile = fileList.find(file => file.name.toLowerCase().endsWith(".bin"));
-        if (!modelFile || !metadataFile || !weightsFile) {
-          setModelStatus(false, "Select model.json, metadata.json and weights.bin together.");
-          el.modelError.textContent = "Select all three files from the same Teachable Machine export.";
-          el.modelError.hidden = false;
-          el.modelFileLabel.hidden = false;
-          return;
-        }
-        if (!window.tmImage || typeof tmImage.loadFromFiles !== "function") {
-          setModelStatus(false, "The Teachable Machine library is unavailable. Check your internet connection and retry.");
-          el.modelError.textContent = "The model libraries are unavailable. Check your internet connection and retry.";
-          el.modelError.hidden = false;
-          el.modelFileLabel.hidden = false;
-          return;
-        }
-        state.loading = true;
-        el.modelError.hidden = true;
-        setModelStatus(false, "Loading selected model files…");
-        try {
-          state.model = await tmImage.loadFromFiles(modelFile, weightsFile, metadataFile);
-          setModelStatus(true, "Loaded from selected local files");
-          el.modelError.hidden = true;
-        } catch (error) {
-          state.model = null;
-          setModelStatus(false, "Could not load these model files. Verify they belong to the same Teachable Machine export.");
-          el.modelError.textContent = "Could not load these files. Verify they belong to the same Teachable Machine export.";
-          el.modelError.hidden = false;
-          el.modelFileLabel.hidden = false;
-        } finally {
-          state.loading = false;
-          updateClassifyButton();
-        }
+      async function getImagePayload() {
+        const source = state.activeSource;
+        const width = source === el.imagePreview ? source.naturalWidth : source.videoWidth || source.width;
+        const height = source === el.imagePreview ? source.naturalHeight : source.videoHeight || source.height;
+        if (!width || !height) throw new Error("The image is not ready for analysis.");
+        const scale = Math.min(1, 2048 / Math.max(width, height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+        const [header, imageBase64] = dataUrl.split(",");
+        const mimeType = header.match(/^data:(.*?);base64$/)?.[1];
+        if (!mimeType || !imageBase64) throw new Error("Could not prepare the image for analysis.");
+        return { imageBase64, mimeType };
       }
 
       function setActiveSource(source) {
@@ -595,12 +591,14 @@
         el.resultContent.hidden = false;
         el.resultClass.textContent = `AI class: ${record.classe_ai}`;
         el.resultMeta.textContent = `${record.piece_id} · ${record.confidenza.toFixed(1)}% confidence · ${record.confidence_band} · ${record.durata_ms} ms`;
-        el.decision.textContent = record.decisione_finale;
+        el.decision.textContent = record.decisione_finale === "Conforming"
+          ? "CONFORME"
+          : record.decisione_finale === "Non-conforming" ? "REJEITADO" : "REVISÃO";
         el.decision.className = `decision-pill ${decisionStyle(record.decisione_finale)}`;
-        el.probabilities.innerHTML = CLASSES.map(className => {
-          const probability = record.probabilities[className] || 0;
-          return `<div class="prob-row"><span class="prob-label">${className}</span><span class="prob-track"><span class="prob-fill" style="display:block;width:${Math.min(100, probability)}%"></span></span><span class="prob-value">${probability.toFixed(1)}%</span></div>`;
-        }).join("");
+        el.description.innerHTML = `<strong>AI technical description</strong>${escapeHtml(record.descrizione)}`;
+        el.description.hidden = false;
+        const probability = record.confidenza;
+        el.probabilities.innerHTML = `<div class="prob-row"><span class="prob-label">${escapeHtml(record.classe_ai)}</span><span class="prob-track"><span class="prob-fill" style="display:block;width:${probability}%"></span></span><span class="prob-value">${probability.toFixed(1)}%</span></div>`;
         renderCurrentValidation(record);
       }
 
@@ -642,7 +640,7 @@
 
       function renderHistory() {
         if (!state.inspections.length) {
-          el.history.innerHTML = '<tr><td class="empty-row" colspan="8">No inspections yet. Classify a garment to begin your event log.</td></tr>';
+          el.history.innerHTML = '<tr><td class="empty-row" colspan="9">No inspections yet. Analyze a garment to begin your event log.</td></tr>';
           return;
         }
         el.history.innerHTML = state.inspections.slice().reverse().map(record => {
@@ -651,7 +649,7 @@
           const action = pending
             ? `<div class="table-validation"><select class="field" aria-label="Defect type for ${record.piece_id}">${makeDefectOptions()}</select><button class="button primary" data-validate="conforming" data-piece-id="${record.piece_id}" type="button">Conforming</button><button class="button reject" data-validate="nonconforming" data-piece-id="${record.piece_id}" type="button">Reject</button></div>`
             : '<span class="muted">—</span>';
-          return `<tr><td><strong>${escapeHtml(record.piece_id)}</strong></td><td class="muted">${escapeHtml(timestamp)}</td><td>${escapeHtml(record.riferimento)}</td><td>${escapeHtml(record.classe_ai)}</td><td>${record.confidenza.toFixed(1)}%</td><td><span class="table-result ${decisionStyle(record.decisione_finale)}">${escapeHtml(record.decisione_finale)}</span></td><td>${escapeHtml(record.validato_da)}</td><td>${action}</td></tr>`;
+          return `<tr><td><strong>${escapeHtml(record.piece_id)}</strong></td><td class="muted">${escapeHtml(timestamp)}</td><td>${escapeHtml(record.riferimento)}</td><td>${escapeHtml(record.classe_ai)}</td><td>${record.confidenza.toFixed(1)}%</td><td>${escapeHtml(record.descrizione)}</td><td><span class="table-result ${decisionStyle(record.decisione_finale)}">${escapeHtml(record.decisione_finale)}</span></td><td>${escapeHtml(record.validato_da)}</td><td>${action}</td></tr>`;
         }).join("");
       }
 
@@ -678,20 +676,27 @@
       }
 
       async function classify() {
-        if (!state.model || !state.activeSource || state.loading) return;
+        if (!state.activeSource || state.loading) return;
         state.loading = true;
         updateClassifyButton();
         const startedAt = performance.now();
         try {
-          const predictions = await state.model.predict(state.activeSource);
-          const duration = Math.max(0, Math.round(performance.now() - startedAt));
-          const probabilities = Object.fromEntries(CLASSES.map(className => [className, 0]));
-          predictions.forEach((prediction, index) => {
-            const label = CLASSES.includes(prediction.className) ? prediction.className : (CLASSES[index] || "");
-            if (label) probabilities[label] = Math.max(0, Math.min(100, prediction.probability * 100));
+          const image = await getImagePayload();
+          const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(image)
           });
-          const winner = CLASSES.reduce((best, className) => probabilities[className] > probabilities[best] ? className : best, CLASSES[0]);
-          const confidence = probabilities[winner];
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Gemini analysis failed.");
+          if (!CLASSES.includes(result.classe) || typeof result.confidenza !== "number" ||
+            !Number.isFinite(result.confidenza) || result.confidenza < 0 || result.confidenza > 100 ||
+            typeof result.descrizione !== "string") {
+            throw new Error("Gemini returned an invalid analysis.");
+          }
+          const duration = Math.max(0, Math.round(performance.now() - startedAt));
+          const winner = result.classe;
+          const confidence = result.confidenza;
           const automaticThreshold = Math.min(100, Math.max(1, Number(el.autoThreshold.value) || 85));
           const reviewThreshold = Math.min(99, Math.max(0, Number(el.reviewThreshold.value) || 0));
           const confidenceBand = confidence >= automaticThreshold
@@ -713,12 +718,12 @@
             cliente: profile.customer,
             classe_ai: winner,
             confidenza: confidence,
+            descrizione: result.descrizione,
             decisione_finale: decision,
             validato_da: validator,
             durata_ms: duration,
             confidence_band: confidenceBand,
-            defect_type: defectType,
-            probabilities
+            defect_type: defectType
           };
           state.inspections.push(record);
           state.currentPieceId = record.piece_id;
@@ -726,7 +731,7 @@
           renderHistory();
           renderDashboard();
         } catch (error) {
-          showToast("Classification failed. Check the image and model, then try again.");
+          showToast(error.message || "Gemini analysis failed. Check the image and try again.");
         } finally {
           state.loading = false;
           updateClassifyButton();
@@ -739,7 +744,7 @@
       }
 
       function createCsv() {
-        const columns = ["Case_ID", "Activity", "Timestamp", "Resource", "Item", "Customer", "Confidence", "Result"];
+        const columns = ["Case_ID", "Activity", "Timestamp", "Resource", "Item", "Customer", "Confidence", "Description", "Result"];
         const rows = state.inspections.map(record => [
           record.piece_id,
           "QC Inspection",
@@ -748,9 +753,24 @@
           record.riferimento,
           record.cliente,
           `${record.confidenza.toFixed(1)}%`,
+          record.descrizione,
           record.decisione_finale
         ]);
         return [columns, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+      }
+
+      function downloadCsv() {
+        const blob = new Blob(["\uFEFF", createCsv()], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `smarttextile-qc-${new Date().toISOString().slice(0, 10)}.csv`;
+        link.hidden = true;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(state.inspections.length ? "Inspection CSV downloaded." : "CSV template downloaded; no inspections yet.");
       }
 
       async function copyCsv() {
@@ -773,6 +793,11 @@
       }
 
       el.reference.addEventListener("change", updateProfile);
+      document.querySelectorAll(".flow-step").forEach(step => {
+        step.addEventListener("click", () => {
+          document.querySelectorAll(".flow-step").forEach(item => item.classList.toggle("active", item === step));
+        });
+      });
       byId("qr-cards").addEventListener("click", event => {
         const button = event.target.closest(".select-reference");
         if (!button) return;
@@ -781,12 +806,11 @@
         showToast(`${button.dataset.reference} selected.`);
       });
       byId("print-qr").addEventListener("click", () => window.print());
-      el.retryModel.addEventListener("click", loadLocalModel);
-      el.modelFiles.addEventListener("change", event => loadManualModel(event.target.files));
       el.uploadTab.addEventListener("click", () => selectMode("upload"));
       el.cameraTab.addEventListener("click", () => selectMode("camera"));
       el.classify.addEventListener("click", classify);
       el.alertThreshold.addEventListener("input", renderDashboard);
+      byId("download-csv").addEventListener("click", downloadCsv);
       byId("copy-csv").addEventListener("click", copyCsv);
       attachValidationHandler(el.validation);
       attachValidationHandler(el.history);
@@ -794,8 +818,10 @@
       el.imageFile.addEventListener("change", () => {
         const file = el.imageFile.files && el.imageFile.files[0];
         if (!file) return;
-        if (!file.type.startsWith("image/")) {
-          showToast("Choose a valid image file.");
+        const supportedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+        if (!supportedTypes.includes(file.type.toLowerCase())) {
+          setActiveSource(null);
+          showToast("Choose a JPG, PNG, WebP or GIF image.");
           return;
         }
         const previousUrl = el.imagePreview.dataset.objectUrl;
@@ -814,8 +840,8 @@
       const uploadBox = byId("upload-box");
       ["dragenter", "dragover"].forEach(type => uploadBox.addEventListener(type, event => {
         event.preventDefault();
-        uploadBox.style.borderColor = "#157357";
-        uploadBox.style.background = "#f3faf6";
+        uploadBox.style.borderColor = "#49c18c";
+        uploadBox.style.background = "#18241c";
       }));
       ["dragleave", "drop"].forEach(type => uploadBox.addEventListener(type, event => {
         event.preventDefault();
@@ -823,7 +849,7 @@
         uploadBox.style.background = "";
       }));
       uploadBox.addEventListener("drop", event => {
-        const file = Array.from(event.dataTransfer.files).find(item => item.type.startsWith("image/"));
+        const file = Array.from(event.dataTransfer.files).find(item => ["image/jpeg", "image/png", "image/webp", "image/gif"].includes(item.type.toLowerCase()));
         if (!file) return showToast("Drop a valid image file.");
         const transfer = new DataTransfer();
         transfer.items.add(file);
@@ -879,7 +905,7 @@
 
       renderProfiles();
       renderDashboard();
-      loadLocalModel();
+      updateClassifyButton();
     })();
   </script>
 </body>
