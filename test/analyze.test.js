@@ -54,7 +54,7 @@ test("sends the image to Gemini and returns the validated result", async t => {
   const previousFetch = global.fetch;
   process.env.GEMINI_API_KEY = "test-key";
   global.fetch = async (url, options) => {
-    assert.match(url, /models\/gemini-2\.5-flash:generateContent$/);
+    assert.match(url, /models\/gemini-3\.5-flash-lite:generateContent$/);
     assert.equal(options.headers["x-goog-api-key"], "test-key");
     const requestBody = JSON.parse(options.body);
     assert.equal(requestBody.generationConfig.responseMimeType, "application/json");
