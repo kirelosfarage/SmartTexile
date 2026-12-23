@@ -83,7 +83,15 @@ module.exports = async function analyze(req, res) {
     );
 
     if (!response.ok) {
-      return sendJson(res, 502, { error: "Gemini could not analyze the image." });
+      const errorMessage = await response.text();
+      console.error("Gemini API request failed", response.status, errorMessage);
+      return sendJson(res, 502, {
+        error: "Gemini could not analyze the image.",
+        details: {
+          status: response.status,
+          message: errorMessage
+        }
+      });
     }
 
     const result = await response.json();

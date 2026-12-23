@@ -59,6 +59,13 @@ test("sends the image to Gemini and returns the validated result", async t => {
     const requestBody = JSON.parse(options.body);
     assert.equal(requestBody.generationConfig.responseMimeType, "application/json");
     assert.equal(requestBody.contents[0].parts[1].inlineData.data, "aGVsbG8=");
+    assert.equal(requestBody.contents[0].parts[1].inlineData.mimeType, "image/jpeg");
+    assert.deepEqual(requestBody.generationConfig.responseSchema.properties.classe.enum, [
+      "conforme",
+      "mancha",
+      "furo",
+      "costura_aberta"
+    ]);
     return {
       ok: true,
       async json() {
@@ -86,6 +93,42 @@ test("sends the image to Gemini and returns the validated result", async t => {
     confidenza: 91,
     descrizione: "Macchia localizzata sul pannello."
   });
+});
+
+test("logs and returns the HTTP status and exact Gemini error body", async t => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  const previousFetch = global.fetch;
+  const previousConsoleError = console.error;
+  const loggedErrors = [];
+  const googleError = '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}';
+  process.env.GEMINI_API_KEY = "test-key";
+  global.fetch = async () => ({
+    ok: false,
+    status: 400,
+    async text() {
+      return googleError;
+    }
+  });
+  console.error = (...args) => loggedErrors.push(args);
+  t.after(() => {
+    global.fetch = previousFetch;
+    console.error = previousConsoleError;
+    if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousKey;
+  });
+
+  const res = createResponse();
+  await analyze(createRequest(), res);
+
+  assert.equal(res.statusCode, 502);
+  assert.deepEqual(res.payload, {
+    error: "Gemini could not analyze the image.",
+    details: {
+      status: 400,
+      message: googleError
+    }
+  });
+  assert.deepEqual(loggedErrors, [["Gemini API request failed", 400, googleError]]);
 });
 
 test("rejects unsupported image types before calling Gemini", async () => {
