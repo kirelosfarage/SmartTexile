@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f4">
-  <title>SmartTextile QC — Quality Control</title>
+  <meta name="theme-color" content="#111614">
+  <title data-i18n="pageTitle">SmartTextile QC — Quality Control</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      --ink: #17231f;
-      --muted: #6d7974;
-      --line: #e3e9e5;
-      --surface: #fff;
-      --canvas: #f5f7f4;
-      --green: #157357;
-      --green-dark: #0e5942;
-      --green-soft: #e9f5ef;
-      --amber: #a96809;
-      --amber-soft: #fff5df;
-      --red: #b63c36;
-      --red-soft: #fff0ee;
-      --shadow: 0 12px 36px rgb(26 47 38 / 6%);
+      color-scheme: dark;
+      --ink: #edf2ef;
+      --muted: #9aa8a0;
+      --line: #2b3731;
+      --surface: #171e1a;
+      --canvas: #101512;
+      --green: #49c18c;
+      --green-dark: #2f9b6c;
+      --green-soft: #18392b;
+      --amber: #f0b858;
+      --amber-soft: #382c18;
+      --red: #f17870;
+      --red-soft: #3a211f;
+      --shadow: 0 16px 40px rgb(0 0 0 / 18%);
       font-family: "DM Sans", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
@@ -48,7 +48,7 @@
     h1, h2, h3, p { margin-top: 0; }
     h1 { margin: 8px 0 7px; font: 800 clamp(28px, 4vw, 40px)/1.15 Manrope, sans-serif; letter-spacing: -1.6px; }
     .hero p { color: var(--muted); margin: 0; max-width: 650px; line-height: 1.6; font-size: 14px; }
-    .hero-note { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; padding: 10px 13px; border-radius: 10px; background: #edf2ee; }
+    .hero-note { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; padding: 10px 13px; border-radius: 10px;     background: #202a24; }
     .hero-note svg { width: 16px; height: 16px; color: var(--green); }
     .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
     .flow-step { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: rgb(255 255 255 / 70%); color: var(--muted); font-size: 12px; font-weight: 600; }
@@ -182,6 +182,85 @@
       .profiles-layout, .inspection-layout { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
+
+    /* Factory Dark surfaces and high-contrast operator controls. */
+    body { background: radial-gradient(ellipse at 50% -20%, #1c2921 0, var(--canvas) 55%); }
+    .shell { max-width: 1440px; padding: 18px 28px 42px; }
+    .topbar { position: sticky; top: 0; z-index: 10; margin: -18px -28px 18px; padding: 13px 28px; border-bottom: 1px solid var(--line); background: rgb(16 21 18 / 94%); backdrop-filter: blur(14px); }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .language-picker { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .language-picker select { min-height: 34px; padding: 6px 9px; border: 1px solid #344139; border-radius: 8px; color: var(--ink); background: #1a221e; font-size: 11px; font-weight: 700; }
+    .brand-mark { background: #1a3829; color: var(--green); border: 1px solid #315943; }
+    .brand-subtitle { color: #829087; }
+    .local-badge, .status-pill { color: #b8c5bd; background: #1a221e; border-color: #344139; }
+    .local-badge::before { background: var(--green); box-shadow: 0 0 10px rgb(73 193 140 / 45%); }
+    .hero { display: none; }
+    .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+    .flow-step { text-decoration: none; color: #a8b4ad; background: #151c18; border-color: #29352e; padding: 11px 15px; }
+    .flow-step:hover, .flow-step.active { color: var(--ink); border-color: #46765a; background: #1a2920; }
+    .flow-num { width: 27px; height: 27px; color: #d3e6da; background: #263a2d; border: 1px solid #385643; }
+    .section { margin-top: 14px; padding: 21px; border-color: var(--line); background: linear-gradient(145deg, #171e1a, #141a16); box-shadow: var(--shadow); }
+    .section-icon { color: var(--green); background: #1d3125; }
+    .section-description, .helper { color: var(--muted); }
+    .profile-controls, .result-card, .model-panel, .qr-area { background: #131916; border-color: var(--line); }
+    .summary-cell, .qr-card, .kpi { color: var(--ink); background: #1a221e; border-color: var(--line); }
+    .tag { color: #b6d2c0; background: #23332a; }
+    .field, .alert-settings input { color: var(--ink); background: #111713; border-color: #36443b; }
+    .field:focus { outline-color: rgb(73 193 140 / 20%); border-color: #4a9d70; }
+    .file-label, .button { color: #e6eee9; background: #202923; border-color: #3a4940; }
+    .file-label:hover, .button:hover { background: #29362e; border-color: #567461; }
+    .button.primary { color: #0f1913; background: var(--green); border-color: var(--green); }
+    .button.primary:hover { color: #08120c; background: #67d5a2; }
+    .button.reject { color: #ffaaa3; border-color: #6d3935; background: #2e1d1b; }
+    .mode-tabs { background: #101512; border: 1px solid var(--line); }
+    .mode-tab { color: #a5b1aa; }
+    .mode-tab[aria-selected="true"] { color: #e7f2eb; background: #26352c; box-shadow: none; }
+    .upload-box { min-height: 300px; border: 1px dashed #46584c; background: #121915; }
+    .upload-box:hover { border-color: var(--green); }
+    .upload-icon { color: var(--green); background: #1c3325; }
+    .preview { background: #0b100d; }
+    .result-card { min-height: 380px; padding: 22px; }
+    .result-top h3 { font-size: 18px; }
+    .decision-pill { font-size: 12px; padding: 8px 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .prob-label, .prob-value { color: #d2dcd5; }
+    .prob-track { background: #29342d; }
+    .prob-fill { background: var(--green); }
+    .result-description { margin: 18px 0 0; padding: 15px; border: 1px solid #344139; border-radius: 10px; color: #d0dad3; background: #111713; font-size: 13px; line-height: 1.65; }
+    .result-description strong { display: block; margin-bottom: 5px; color: #9eb4a5; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .validation { margin-top: 20px; }
+    .validation-controls .button { min-height: 46px; padding: 11px 14px; font-size: 12px; }
+    .defect-select { min-height: 46px; }
+    .kpi { padding: 18px; }
+    .kpi-value { color: #f1f5f2; font-size: 29px; }
+    .kpi-label svg { color: #8ca397; }
+    .alert-banner { color: #f3cb7e; background: #302614; border-color: #705426; }
+    th { color: #9ca9a1; background: #202923; }
+    td { border-color: #2b3731; }
+    .table-wrap { border-color: #2b3731; }
+    .table-validation { min-width: 235px; }
+    .toast { background: #28382f; }
+    footer { color: #829087; }
+    @media (max-width: 850px) {
+      .shell { padding-inline: 16px; }
+      .topbar { margin-inline: -16px; padding-inline: 16px; }
+      .result-card { min-height: 0; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 12px 11px 30px; }
+      .topbar { margin: -12px -11px 13px; padding: 11px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .local-badge { padding: 7px 9px; font-size: 10px; }
+      .topbar-actions { gap: 6px; }
+      .language-picker { gap: 4px; }
+      .language-picker select { padding: 5px; }
+      .flow { gap: 5px; }
+      .flow-step { gap: 6px; padding: 8px 6px; font-size: 9px; }
+      .flow-num { width: 22px; height: 22px; }
+      .section { padding: 14px; }
+      .upload-box { min-height: 230px; }
+      .validation-controls { display: grid; grid-template-columns: 1fr; }
+      .validation-controls .button, .validation-controls .field { width: 100%; }
+    }
     @media (max-width: 600px) {
       .shell { padding: 19px 14px 38px; }
       .topbar { margin-bottom: 23px; }
@@ -213,6 +292,23 @@
       #qr-print-area .qr-cards { grid-template-columns: repeat(3, 1fr); }
       #qr-print-area .qr-card { min-height: 160px; }
     }
+    .loading-spinner { width: 15px; height: 15px; border: 2px solid rgb(15 25 19 / 30%); border-top-color: #0f1913; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .decision-pill.ok, .table-result.ok { color: #83e0af; }
+    .decision-pill.bad, .table-result.bad { color: #ff9a91; }
+    .decision-pill.review, .table-result.review { color: #f5cd79; }
+    #reference-section, #inspection-section, #dashboard-section { scroll-margin-top: 85px; }
+    #history-body td:nth-child(6) { max-width: 320px; line-height: 1.5; }
+    @media (max-width: 600px) {
+      .shell { padding: 12px 11px 30px; }
+      .topbar { margin: -12px -11px 13px; padding: 11px; }
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow-step { gap: 5px; padding: 8px 5px; font-size: 9px; }
+      .flow-num { width: 22px; height: 22px; }
+      .section { padding: 14px; }
+      .validation-controls { display: grid; grid-template-columns: 1fr; }
+      .validation-controls .button, .validation-controls .field { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -222,195 +318,427 @@
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4 3.5 6 2 11l4 2v7h12v-7l4-2-1.5-5L17 4l-2 3H9L7 4Z"/><path d="M9 7c.5 2 1.5 3 3 3s2.5-1 3-3"/></svg>
         </div>
-        <div><div class="brand-name">SmartTextile QC</div><div class="brand-subtitle">Quality control workspace</div></div>
+        <div><div class="brand-name">SmartTextile QC</div><div class="brand-subtitle" data-i18n="brandSubtitle">Quality control workspace</div></div>
       </div>
-      <div class="local-badge">Local demo environment</div>
+      <div class="topbar-actions">
+        <label class="language-picker" for="language-select"><span data-i18n="languageLabel">Language</span>
+          <select id="language-select" aria-label="Select interface language" data-i18n-aria-label="selectLanguage">
+            <option value="en">EN · English</option>
+            <option value="pt-PT">PT · Português (PT-PT)</option>
+          </select>
+        </label>
+        <div class="local-badge" data-i18n="secureApi">Gemini Vision · Secure API</div>
+      </div>
     </header>
 
-    <section class="hero" aria-labelledby="page-title">
-      <div>
-        <div class="eyebrow">Knitwear inspection · Prototype</div>
-        <h1 id="page-title">Quality, made visible.</h1>
-        <p>Inspect every sweater with AI-assisted defect detection, apply customer-specific quality rules, and keep a traceable production record.</p>
-      </div>
-      <div class="hero-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        Images stay in this browser
-      </div>
-    </section>
-
-    <nav class="flow" aria-label="Inspection workflow">
-      <div class="flow-step"><span class="flow-num">01</span> Load AI model</div>
-      <div class="flow-step"><span class="flow-num">02</span> Identify reference</div>
-      <div class="flow-step"><span class="flow-num">03</span> Inspect garment</div>
-      <div class="flow-step"><span class="flow-num">04</span> Review &amp; export</div>
+    <nav class="flow" aria-label="Inspection workflow" data-i18n-aria-label="workflow">
+      <a class="flow-step active" href="#reference-section"><span class="flow-num">1</span><span data-i18n="stepReference">Reference / QR</span></a>
+      <a class="flow-step" href="#inspection-section"><span class="flow-num">2</span><span data-i18n="stepInspection">Inspection</span></a>
+      <a class="flow-step" href="#dashboard-section"><span class="flow-num">3</span><span data-i18n="stepDashboard">Dashboard &amp; log</span></a>
     </nav>
 
-    <section class="section" aria-labelledby="model-title">
-      <div class="section-head">
-        <div class="section-title">
-          <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/></svg></span>
-          <div><h2 id="model-title">AI model · Teachable Machine</h2><p class="section-description">Load the local image classifier before starting an inspection.</p></div>
-        </div>
-      </div>
-      <div class="model-panel">
-        <div class="model-status" aria-live="polite">
-          <span id="model-status-icon" class="model-status-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8v4m0 4h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
-          <span><strong id="model-status">Waiting for files</strong><small id="model-detail">Looking for ./model.json and ./metadata.json…</small></span>
-        </div>
-        <div class="model-actions">
-          <label id="model-file-label" class="file-label" for="model-files" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
-            Choose model files
-            <input id="model-files" type="file" multiple accept=".json,.bin,application/json,application/octet-stream">
-          </label>
-          <button id="retry-model" class="button" type="button" hidden>Retry local model</button>
-        </div>
-      </div>
-      <p id="model-error" class="model-error" role="status" hidden></p>
-      <p class="helper" style="margin:10px 0 0">Expected classes: conforme, mancha, furo, costura_aberta. For local model files, serve this folder over HTTP (for example, <code>python -m http.server</code>).</p>
-    </section>
-
-    <section class="section" aria-labelledby="profile-title">
+    <section id="reference-section" class="section" aria-labelledby="profile-title">
       <div class="section-head">
         <div class="section-title">
           <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3z"/><path d="M7 9h.01M10 9h7M7 13h.01M10 13h7M7 17h.01M10 17h4"/></svg></span>
-          <div><h2 id="profile-title">Piece identification · QR &amp; quality profile</h2><p class="section-description">Select a reference to load its customer profile and inspection rules.</p></div>
+          <div><h2 id="profile-title" data-i18n="profileTitle">Piece identification · QR &amp; quality profile</h2><p class="section-description" data-i18n="profileIntro">Select a reference to load its customer profile and inspection rules.</p></div>
         </div>
       </div>
       <div class="profiles-layout">
         <div class="profile-controls">
-          <label class="field-label" for="reference-select">Selected reference</label>
-          <select class="field" id="reference-select" aria-label="Select sweater reference"></select>
+          <label class="field-label" for="reference-select" data-i18n="selectedReference">Selected reference</label>
+          <select class="field" id="reference-select" aria-label="Select sweater reference" data-i18n-aria-label="selectReference"></select>
           <div class="profile-summary">
-            <div class="summary-cell"><span>Customer</span><strong id="profile-customer">—</strong></div>
-            <div class="summary-cell"><span>Garment</span><strong id="profile-garment">—</strong></div>
+            <div class="summary-cell"><span data-i18n="customer">Customer</span><strong id="profile-customer">—</strong></div>
+            <div class="summary-cell"><span data-i18n="garment">Garment</span><strong id="profile-garment">—</strong></div>
           </div>
-          <div class="subheading">Defects to inspect</div>
+          <div class="subheading" data-i18n="defectsToInspect">Defects to inspect</div>
           <div id="profile-defects" class="defect-tags" aria-live="polite"></div>
           <div class="thresholds">
-            <div><label class="field-label" for="auto-threshold">Automatic decision ≥ (%)</label><input id="auto-threshold" class="field" type="number" min="1" max="100" value="85"></div>
-            <div><label class="field-label" for="review-threshold">Review band starts at (%)</label><input id="review-threshold" class="field" type="number" min="0" max="99" value="50"></div>
+            <div><label class="field-label" for="auto-threshold" data-i18n="autoThreshold">Automatic decision ≥ (%)</label><input id="auto-threshold" class="field" type="number" min="1" max="100" value="85"></div>
+            <div><label class="field-label" for="review-threshold" data-i18n="reviewThreshold">Review band starts at (%)</label><input id="review-threshold" class="field" type="number" min="0" max="99" value="50"></div>
           </div>
-          <p class="helper" style="margin:9px 0 0">Below the automatic threshold, every result requires operator validation (including confidence below the review band).</p>
+          <p class="helper" style="margin:9px 0 0" data-i18n="thresholdHelp">Below the automatic threshold, every result requires operator validation (including confidence below the review band).</p>
         </div>
         <div id="qr-print-area" class="qr-area">
-          <div class="subheading">QR codes to print</div>
+          <div class="subheading" data-i18n="qrCodesToPrint">QR codes to print</div>
           <div id="qr-cards" class="qr-cards"></div>
-          <div class="qr-actions"><button id="print-qr" class="button" type="button">Print QR codes</button></div>
-          <p class="helper" style="margin:9px 0 0">Use “Select reference” to simulate scanning a garment tag.</p>
+          <div class="qr-actions"><button id="print-qr" class="button" type="button" data-i18n="printQr">Print QR codes</button></div>
+          <p class="helper" style="margin:9px 0 0" data-i18n="qrHelp">Use “Select reference” to simulate scanning a garment tag.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="inspection-title">
+    <section id="inspection-section" class="section" aria-labelledby="inspection-title">
       <div class="section-head">
         <div class="section-title">
           <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span>
-          <div><h2 id="inspection-title">Garment inspection</h2><p class="section-description">Upload a sweater photo or inspect a live webcam frame.</p></div>
+          <div><h2 id="inspection-title" data-i18n="inspectionTitle">Garment inspection</h2><p class="section-description" data-i18n="inspectionIntro">Upload a sweater photo or inspect a live webcam frame.</p></div>
         </div>
       </div>
       <div class="inspection-layout">
         <div class="inspection-tools">
-          <div class="mode-tabs" role="tablist" aria-label="Image source">
-            <button class="mode-tab" id="upload-tab" type="button" role="tab" aria-selected="true">Upload image</button>
-            <button class="mode-tab" id="camera-tab" type="button" role="tab" aria-selected="false">Live webcam</button>
+          <div class="mode-tabs" role="tablist" aria-label="Image source" data-i18n-aria-label="imageSource">
+            <button class="mode-tab" id="upload-tab" type="button" role="tab" aria-selected="true" data-i18n="uploadImage">Upload image</button>
+            <button class="mode-tab" id="camera-tab" type="button" role="tab" aria-selected="false" data-i18n="liveWebcam">Live webcam</button>
           </div>
           <div id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
             <div class="upload-box" id="upload-box">
               <div id="upload-content" class="upload-content">
                 <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span>
-                <strong>Drop a sweater image here</strong>
-                <p>Choose a clear, well-lit JPG or PNG photograph.</p>
-                <label class="file-label" for="image-file">Browse image<input id="image-file" type="file" accept="image/*"></label>
+                <strong data-i18n="dropImage">Drop a sweater image here</strong>
+                <p data-i18n="imageHelp">Choose a clear, well-lit JPG or PNG photograph.</p>
+                <label class="file-label" for="image-file"><span data-i18n="browseImage">Browse image</span><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
               </div>
-              <img id="image-preview" class="preview" alt="Selected sweater for inspection">
+              <img id="image-preview" class="preview" alt="Selected sweater for inspection" data-i18n-attr="alt:selectedImage">
             </div>
           </div>
           <div id="camera-panel" role="tabpanel" aria-labelledby="camera-tab" hidden>
             <div class="upload-box">
               <div id="camera-placeholder" class="upload-content">
                 <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span>
-                <strong>Camera inspection</strong><p>Allow camera access to capture a live garment image.</p>
+                <strong data-i18n="cameraInspection">Camera inspection</strong><p data-i18n="cameraHelp">Allow camera access to capture a live garment image.</p>
               </div>
-              <video id="camera-video" class="preview" autoplay playsinline muted aria-label="Live webcam preview"></video>
-              <canvas id="capture-canvas" class="preview capture-canvas" aria-label="Captured webcam image"></canvas>
+              <video id="camera-video" class="preview" autoplay playsinline muted aria-label="Live webcam preview" data-i18n-aria-label="liveWebcamPreview"></video>
+              <canvas id="capture-canvas" class="preview capture-canvas" aria-label="Captured webcam image" data-i18n-aria-label="capturedImage"></canvas>
             </div>
           </div>
           <div class="inspection-buttons">
-            <button id="classify-button" class="button primary" type="button" disabled>
+            <button id="classify-button" class="button primary" type="button" disabled aria-busy="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg>
-              Classify garment
+              <span data-i18n="analyzeGarment">Analyze garment</span>
             </button>
-            <button id="camera-toggle" class="button" type="button" hidden>Start camera</button>
-            <button id="capture-button" class="button" type="button" hidden disabled>Capture frame</button>
+            <button id="new-inspection-button" class="button" type="button" hidden data-i18n="changeImage">Change image</button>
+            <button id="camera-toggle" class="button" type="button" hidden data-i18n="startCamera">Start camera</button>
+            <button id="capture-button" class="button" type="button" hidden disabled data-i18n="captureFrame">Capture frame</button>
             <span id="camera-status" class="camera-status" role="status"></span>
           </div>
         </div>
-        <div class="result-card" aria-live="polite" aria-label="AI inspection result">
+        <div class="result-card" aria-live="polite" aria-label="AI inspection result" data-i18n-aria-label="aiInspectionResult">
           <div id="result-empty" class="result-empty">
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12h5M8 15h7"/></svg><br>AI results and class confidence<br>will appear here.</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12h5M8 15h7"/></svg><br><span data-i18n="emptyResult">AI results and class confidence will appear here.</span></div>
           </div>
           <div id="result-content" hidden>
             <div class="result-top">
               <div><h3 id="result-class">—</h3><p id="result-meta">—</p></div>
-              <span id="decision-pill" class="decision-pill">Waiting</span>
+              <span id="decision-pill" class="decision-pill" data-i18n="waiting">Waiting</span>
             </div>
             <div id="probabilities" class="probabilities"></div>
+            <p id="result-description" class="result-description" hidden></p>
             <div id="current-validation" class="validation" hidden></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="dashboard-title">
+    <section id="dashboard-section" class="section" aria-labelledby="dashboard-title">
       <div class="section-head">
         <div class="section-title">
           <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/></svg></span>
-          <div><h2 id="dashboard-title">Quality dashboard &amp; event log</h2><p class="section-description">Live production KPIs, defect alerts and a traceable inspection history.</p></div>
+          <div><h2 id="dashboard-title" data-i18n="dashboardTitle">Quality dashboard &amp; event log</h2><p class="section-description" data-i18n="dashboardIntro">Live production KPIs, defect alerts and a traceable inspection history.</p></div>
         </div>
       </div>
       <div class="kpi-grid">
-        <article class="kpi"><div class="kpi-label">Pieces inspected <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h3"/></svg></div><div id="kpi-total" class="kpi-value">0</div><div class="kpi-sub">Total logged inspections</div></article>
-        <article class="kpi"><div class="kpi-label">Non-conforming <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></div><div id="kpi-nonconforming" class="kpi-value">0%</div><div class="kpi-sub">Share of inspected pieces</div></article>
-        <article class="kpi"><div class="kpi-label">Average inspection time <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div id="kpi-duration" class="kpi-value">—</div><div class="kpi-sub">Inference time per piece</div></article>
+        <article class="kpi"><div class="kpi-label"><span data-i18n="piecesInspected">Pieces inspected</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h3"/></svg></div><div id="kpi-total" class="kpi-value">0</div><div class="kpi-sub" data-i18n="totalInspections">Total logged inspections</div></article>
+        <article class="kpi"><div class="kpi-label"><span data-i18n="nonConforming">Non-conforming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></div><div id="kpi-nonconforming" class="kpi-value">0%</div><div class="kpi-sub" data-i18n="shareInspected">Share of inspected pieces</div></article>
+        <article class="kpi"><div class="kpi-label"><span data-i18n="avgInspectionTime">Average inspection time</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div id="kpi-duration" class="kpi-value">—</div><div class="kpi-sub" data-i18n="inferenceTime">Inference time per piece</div></article>
         <article class="kpi defect-kpi">
-          <div><div class="kpi-label">Defects by type</div><div class="kpi-sub" style="margin-top:7px">Confirmed non-conforming pieces</div></div>
+          <div><div class="kpi-label" data-i18n="defectsByType">Defects by type</div><div class="kpi-sub" style="margin-top:7px" data-i18n="confirmedDefects">Confirmed non-conforming pieces</div></div>
           <div class="defect-counts">
-            <div class="defect-count"><strong id="count-mancha">0</strong><span>Mancha</span></div>
-            <div class="defect-count"><strong id="count-furo">0</strong><span>Furo</span></div>
-            <div class="defect-count"><strong id="count-costura">0</strong><span>Costura</span></div>
+            <div class="defect-count"><strong id="count-mancha">0</strong><span data-class="mancha">Stain</span></div>
+            <div class="defect-count"><strong id="count-furo">0</strong><span data-class="furo">Hole</span></div>
+            <div class="defect-count"><strong id="count-costura">0</strong><span data-class="costura_aberta">Open seam</span></div>
           </div>
         </article>
       </div>
       <div class="alert-settings-panel">
-        <span>Notify the Quality Manager when the non-conforming rate exceeds:</span>
-        <label class="alert-settings"><input id="alert-threshold" type="number" min="0" max="100" value="20" aria-label="Non-conforming alert threshold percent">%</label>
+        <span data-i18n="alertThresholdHelp">Notify the Quality Manager when the non-conforming rate exceeds:</span>
+        <label class="alert-settings"><input id="alert-threshold" type="number" min="0" max="100" value="20" aria-label="Non-conforming alert threshold percent" data-i18n-aria-label="alertThreshold">%</label>
       </div>
       <div id="alert-banner" class="alert-banner" role="status">
-        <div><strong>Quality alert · Quality Manager</strong><span id="alert-copy"></span></div>
+        <div><strong data-i18n="qualityAlert">Quality alert · Quality Manager</strong><span id="alert-copy"></span></div>
       </div>
       <div class="section-head history-head" style="margin:23px 0 12px">
-        <div><h2 style="font-size:13px">Inspection history</h2><p class="section-description">Validate pending decisions or copy the event log for Celonis.</p></div>
-        <div class="history-actions"><button id="copy-csv" class="button primary" type="button">Copy CSV</button></div>
+        <div><h2 style="font-size:13px" data-i18n="inspectionHistory">Inspection history</h2><p class="section-description" data-i18n="historyHelp">Validate pending decisions or copy the event log for Celonis.</p></div>
+        <div class="history-actions">
+          <button id="download-csv" class="button" type="button" data-i18n="downloadCsv">Download CSV</button>
+          <button id="copy-csv" class="button primary" type="button" data-i18n="copyCsv">Copy CSV</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Piece ID</th><th>Timestamp</th><th>Reference</th><th>AI class</th><th>Confidence</th><th>Final decision</th><th>Validated by</th><th>Operator action</th></tr></thead>
-          <tbody id="history-body"><tr><td class="empty-row" colspan="8">No inspections yet. Classify a garment to begin your event log.</td></tr></tbody>
+          <thead><tr><th data-i18n="pieceId">Piece ID</th><th data-i18n="timestamp">Timestamp</th><th data-i18n="reference">Reference</th><th data-i18n="aiClass">AI class</th><th data-i18n="confidence">Confidence</th><th data-i18n="description">Description</th><th data-i18n="finalDecision">Final decision</th><th data-i18n="validatedBy">Validated by</th><th data-i18n="operatorAction">Operator action</th></tr></thead>
+          <tbody id="history-body"><tr><td class="empty-row" colspan="9" data-i18n="emptyHistory">No inspections yet. Analyze a garment to begin your event log.</td></tr></tbody>
         </table>
       </div>
     </section>
-    <footer><span>SmartTextile QC · University demo prototype</span><span>AI-assisted decisions should be reviewed by a trained operator.</span></footer>
+    <footer><span data-i18n="footerBrand">SmartTextile QC · University demo prototype</span><span data-i18n="footerNote">AI-assisted decisions should be reviewed by a trained operator.</span></footer>
   </main>
   <div id="toast" class="toast" role="status"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     (() => {
       "use strict";
+
+      const translations = {
+        en: {
+          pageTitle: "SmartTextile QC — Quality Control",
+          brandSubtitle: "Quality control workspace",
+          languageLabel: "Language",
+          selectLanguage: "Select interface language",
+          secureApi: "Gemini Vision · Secure API",
+          workflow: "Inspection workflow",
+          stepReference: "Reference / QR",
+          stepInspection: "Inspection",
+          stepDashboard: "Dashboard & log",
+          profileTitle: "Piece identification · QR & quality profile",
+          profileIntro: "Select a reference to load its customer profile and inspection rules.",
+          selectedReference: "Selected reference",
+          selectReference: "Select garment reference",
+          customer: "Customer",
+          garment: "Garment",
+          defectsToInspect: "Defects to inspect",
+          autoThreshold: "Automatic decision ≥ (%)",
+          reviewThreshold: "Review band starts at (%)",
+          thresholdHelp: "Below the automatic threshold, every result requires operator validation (including confidence below the review band).",
+          qrCodesToPrint: "QR codes to print",
+          printQr: "Print QR codes",
+          qrHelp: "Use “Select reference” to simulate scanning a garment tag.",
+          selectRefButton: "Select reference",
+          inspectionTitle: "Garment inspection",
+          inspectionIntro: "Upload a sweater photo or inspect a live webcam frame.",
+          imageSource: "Image source",
+          uploadImage: "Upload image",
+          liveWebcam: "Live webcam",
+          dropImage: "Drop a sweater image here",
+          imageHelp: "Choose a clear, well-lit JPG, PNG, WebP or GIF photograph.",
+          browseImage: "Browse image",
+          selectedImage: "Selected garment for inspection",
+          cameraInspection: "Camera inspection",
+          cameraHelp: "Allow camera access to capture a live garment image.",
+          liveWebcamPreview: "Live webcam preview",
+          capturedImage: "Captured webcam image",
+          analyzeGarment: "Analyze garment",
+          analyzing: "Analyzing with Gemini…",
+          changeImage: "Change image",
+          startCamera: "Start camera",
+          stopCamera: "Stop camera",
+          captureFrame: "Capture frame",
+          aiInspectionResult: "AI inspection result",
+          emptyResult: "AI results and class confidence will appear here.",
+          waiting: "Waiting",
+          dashboardTitle: "Quality dashboard & event log",
+          dashboardIntro: "Live production KPIs, defect alerts and a traceable inspection history.",
+          piecesInspected: "Pieces inspected",
+          totalInspections: "Total logged inspections",
+          nonConforming: "Non-conforming",
+          shareInspected: "Share of inspected pieces",
+          avgInspectionTime: "Average inspection time",
+          inferenceTime: "Inference time per piece",
+          defectsByType: "Defects by type",
+          confirmedDefects: "Confirmed non-conforming pieces",
+          stain: "Stain",
+          hole: "Hole",
+          openSeam: "Open seam",
+          alertThresholdHelp: "Notify the Quality Manager when the non-conforming rate exceeds:",
+          alertThreshold: "Non-conforming alert threshold percent",
+          qualityAlert: "Quality alert · Quality Manager",
+          inspectionHistory: "Inspection history",
+          historyHelp: "Validate pending decisions or export the event log.",
+          downloadCsv: "Download CSV",
+          copyCsv: "Copy CSV",
+          pieceId: "Piece ID",
+          timestamp: "Timestamp",
+          reference: "Reference",
+          aiClass: "AI class",
+          confidence: "Confidence",
+          description: "Description",
+          finalDecision: "Final decision",
+          validatedBy: "Validated by",
+          resource: "Resource",
+          operatorAction: "Operator action",
+          emptyHistory: "No inspections yet. Analyze a garment to begin your event log.",
+          footerBrand: "SmartTextile QC · Quality control",
+          footerNote: "AI-assisted decisions should be reviewed by a trained operator.",
+          compliant: "Compliant",
+          review: "Review",
+          rejected: "Rejected",
+          automaticDecision: "Automatic decision",
+          lowConfidenceReview: "Low-confidence review",
+          operatorReview: "Operator review",
+          reviewRequired: "Review required",
+          operatorPending: "Operator pending",
+          system: "System",
+          operator: "Operator",
+          aiClassLabel: "AI class",
+          confidenceLabel: "confidence",
+          technicalDescription: "AI technical description",
+          operatorReviewRequired: "Operator review required",
+          validateConforming: "Validate as conforming",
+          defectTypeLabel: "Defect type for non-conforming validation",
+          validateNonConforming: "Validate as non-conforming",
+          defectSelect: "Select defect",
+          defectForPiece: "Defect type for {pieceId}",
+          confirmDefect: "Select the confirmed defect before validating.",
+          classificationFailed: "Gemini analysis failed. Check the image and try again.",
+          invalidAnalysis: "Gemini returned an invalid analysis.",
+          imageNotReady: "The image is not ready for analysis.",
+          imagePrepareFailed: "Could not prepare the image for analysis.",
+          chooseImage: "Choose a JPG, PNG, WebP or GIF image.",
+          dropValidImage: "Drop a valid image file.",
+          selectedToast: "{reference} selected.",
+          cameraStopped: "Camera stopped.",
+          webcamUnavailable: "Webcam unavailable. Use HTTPS or localhost and check browser support.",
+          cameraReady: "Camera ready.",
+          cameraDenied: "Camera permission denied or no camera found.",
+          frameCaptured: "Frame captured. Analyze when ready.",
+          alertCopy: "{percentage}% of inspected pieces are non-conforming, above the {threshold}% threshold.",
+          downloaded: "Inspection CSV downloaded.",
+          downloadEmpty: "CSV template downloaded; no inspections yet.",
+          copied: "Inspection CSV copied to clipboard.",
+          copiedEmpty: "CSV header copied; no inspections yet.",
+          clipboardUnavailable: "Clipboard access is unavailable in this browser.",
+          csvActivity: "QC Inspection",
+          resultOk: "CONFORMING",
+          resultRejected: "REJECTED",
+          resultReview: "REVIEW",
+          confirmed: "Conforming",
+          nonConformingDecision: "Non-conforming",
+          class_conforme: "Compliant",
+          class_mancha: "Stain",
+          class_furo: "Hole",
+          class_costura_aberta: "Open seam"
+        },
+        "pt-PT": {
+          pageTitle: "SmartTextile QC — Controlo de qualidade",
+          brandSubtitle: "Espaço de controlo de qualidade",
+          languageLabel: "Idioma",
+          selectLanguage: "Selecionar idioma da interface",
+          secureApi: "Gemini Vision · API segura",
+          workflow: "Fluxo de inspeção",
+          stepReference: "Referência / QR",
+          stepInspection: "Inspeção",
+          stepDashboard: "Painel e registo",
+          profileTitle: "Identificação da peça · QR e perfil de qualidade",
+          profileIntro: "Selecione uma referência para carregar o perfil do cliente e as regras de inspeção.",
+          selectedReference: "Referência selecionada",
+          selectReference: "Selecione a referência da peça",
+          customer: "Cliente",
+          garment: "Peça",
+          defectsToInspect: "Defeitos a inspecionar",
+          autoThreshold: "Decisão automática ≥ (%)",
+          reviewThreshold: "Revisão manual a partir de (%)",
+          thresholdHelp: "Abaixo do limiar automático, todos os resultados requerem validação do operador (incluindo confiança abaixo do limiar de revisão).",
+          qrCodesToPrint: "Códigos QR para imprimir",
+          printQr: "Imprimir códigos QR",
+          qrHelp: "Utilize «Selecionar referência» para simular a leitura da etiqueta da peça.",
+          selectRefButton: "Selecionar referência",
+          inspectionTitle: "Inspeção da peça",
+          inspectionIntro: "Carregue uma fotografia ou inspecione uma imagem da câmara em direto.",
+          imageSource: "Origem da imagem",
+          uploadImage: "Carregar imagem",
+          liveWebcam: "Câmara em direto",
+          dropImage: "Largue aqui uma imagem da peça",
+          imageHelp: "Escolha uma fotografia nítida e bem iluminada em JPG, PNG, WebP ou GIF.",
+          browseImage: "Procurar imagem",
+          selectedImage: "Peça selecionada para inspeção",
+          cameraInspection: "Inspeção com câmara",
+          cameraHelp: "Permita o acesso à câmara para captar uma imagem da peça.",
+          liveWebcamPreview: "Pré-visualização da câmara em direto",
+          capturedImage: "Imagem captada pela câmara",
+          analyzeGarment: "Analisar peça",
+          analyzing: "A analisar com o Gemini…",
+          changeImage: "Mudar imagem",
+          startCamera: "Iniciar câmara",
+          stopCamera: "Parar câmara",
+          captureFrame: "Captar imagem",
+          aiInspectionResult: "Resultado da inspeção por IA",
+          emptyResult: "Os resultados da IA e a confiança da classificação serão apresentados aqui.",
+          waiting: "A aguardar",
+          dashboardTitle: "Painel de qualidade e registo de eventos",
+          dashboardIntro: "Indicadores de produção em tempo real, alertas de defeitos e histórico rastreável de inspeções.",
+          piecesInspected: "Peças inspecionadas",
+          totalInspections: "Total de inspeções registadas",
+          nonConforming: "Não conformes",
+          shareInspected: "Percentagem das peças inspecionadas",
+          avgInspectionTime: "Tempo médio de inspeção",
+          inferenceTime: "Tempo de análise por peça",
+          defectsByType: "Defeitos por tipo",
+          confirmedDefects: "Peças não conformes confirmadas",
+          stain: "Mancha",
+          hole: "Furo",
+          openSeam: "Costura aberta",
+          alertThresholdHelp: "Notificar o responsável de qualidade quando a taxa de não conformidade ultrapassar:",
+          alertThreshold: "Limiar de alerta de não conformidade em percentagem",
+          qualityAlert: "Alerta de qualidade · Responsável de qualidade",
+          inspectionHistory: "Histórico de inspeções",
+          historyHelp: "Valide decisões pendentes ou exporte o registo de eventos.",
+          downloadCsv: "Transferir CSV",
+          copyCsv: "Copiar CSV",
+          pieceId: "ID da peça",
+          timestamp: "Data e hora",
+          reference: "Referência",
+          aiClass: "Classificação da IA",
+          confidence: "Confiança",
+          description: "Descrição",
+          finalDecision: "Decisão final",
+          validatedBy: "Validado por",
+          resource: "Recurso",
+          operatorAction: "Ação do operador",
+          emptyHistory: "Ainda não existem inspeções. Analise uma peça para iniciar o registo de eventos.",
+          footerBrand: "SmartTextile QC · Controlo de qualidade",
+          footerNote: "As decisões assistidas por IA devem ser revistas por um operador qualificado.",
+          compliant: "Conforme",
+          review: "Revisão",
+          rejected: "Rejeitado",
+          automaticDecision: "Decisão automática",
+          lowConfidenceReview: "Revisão por baixa confiança",
+          operatorReview: "Revisão do operador",
+          reviewRequired: "Revisão necessária",
+          operatorPending: "Pendente do operador",
+          system: "Sistema",
+          operator: "Operador",
+          aiClassLabel: "Classificação da IA",
+          confidenceLabel: "confiança",
+          technicalDescription: "Descrição técnica da IA",
+          operatorReviewRequired: "É necessária a revisão do operador",
+          validateConforming: "Validar como conforme",
+          defectTypeLabel: "Tipo de defeito para validação de não conformidade",
+          validateNonConforming: "Validar como não conforme",
+          defectSelect: "Selecione o defeito",
+          defectForPiece: "Tipo de defeito da peça {pieceId}",
+          confirmDefect: "Selecione o defeito confirmado antes de validar.",
+          classificationFailed: "A análise do Gemini falhou. Verifique a imagem e tente novamente.",
+          invalidAnalysis: "O Gemini devolveu uma análise inválida.",
+          imageNotReady: "A imagem ainda não está pronta para análise.",
+          imagePrepareFailed: "Não foi possível preparar a imagem para análise.",
+          chooseImage: "Escolha uma imagem JPG, PNG, WebP ou GIF.",
+          dropValidImage: "Largue um ficheiro de imagem válido.",
+          selectedToast: "Referência {reference} selecionada.",
+          cameraStopped: "Câmara parada.",
+          webcamUnavailable: "Câmara indisponível. Utilize HTTPS ou localhost e verifique a compatibilidade do navegador.",
+          cameraReady: "Câmara pronta.",
+          cameraDenied: "Acesso à câmara recusado ou nenhuma câmara encontrada.",
+          frameCaptured: "Imagem captada. Analise quando estiver pronto.",
+          alertCopy: "{percentage}% das peças inspecionadas não estão conformes, acima do limiar de {threshold}%.",
+          downloaded: "Ficheiro CSV de inspeções transferido.",
+          downloadEmpty: "Modelo CSV transferido; ainda não existem inspeções.",
+          copied: "CSV de inspeções copiado para a área de transferência.",
+          copiedEmpty: "Cabeçalho CSV copiado; ainda não existem inspeções.",
+          clipboardUnavailable: "A área de transferência não está disponível neste navegador.",
+          csvActivity: "Inspeção de qualidade",
+          resultOk: "CONFORME",
+          resultRejected: "REJEITADO",
+          resultReview: "REVISÃO",
+          confirmed: "Conforme",
+          nonConformingDecision: "Não conforme",
+          class_conforme: "Conforme",
+          class_mancha: "Mancha",
+          class_furo: "Furo",
+          class_costura_aberta: "Costura aberta"
+        }
+      };
 
       const CLASSES = ["conforme", "mancha", "furo", "costura_aberta"];
       const DEFECTS = CLASSES.slice(1);
@@ -419,20 +747,56 @@
         { id: "REF-002", customer: "Customer B", garment: "Cotton cable-knit", defects: ["mancha", "costura_aberta"] },
         { id: "REF-003", customer: "Customer C", garment: "Cashmere V-neck", defects: ["furo", "costura_aberta"] }
       ];
-      const state = { model: null, inspections: [], activeSource: null, stream: null, currentPieceId: null, loading: false };
+      const state = { inspections: [], activeSource: null, stream: null, currentPieceId: null, loading: false, language: "en" };
       const byId = id => document.getElementById(id);
       const el = {
-        modelStatus: byId("model-status"), modelDetail: byId("model-detail"), modelIcon: byId("model-status-icon"),
-        modelFiles: byId("model-files"), modelFileLabel: byId("model-file-label"), retryModel: byId("retry-model"), modelError: byId("model-error"),
         reference: byId("reference-select"), customer: byId("profile-customer"), garment: byId("profile-garment"), profileDefects: byId("profile-defects"),
         autoThreshold: byId("auto-threshold"), reviewThreshold: byId("review-threshold"), alertThreshold: byId("alert-threshold"),
         uploadTab: byId("upload-tab"), cameraTab: byId("camera-tab"), uploadPanel: byId("upload-panel"), cameraPanel: byId("camera-panel"),
         uploadContent: byId("upload-content"), imageFile: byId("image-file"), imagePreview: byId("image-preview"), video: byId("camera-video"), canvas: byId("capture-canvas"),
-        classify: byId("classify-button"), cameraToggle: byId("camera-toggle"), capture: byId("capture-button"), cameraStatus: byId("camera-status"),
+        classify: byId("classify-button"), newInspection: byId("new-inspection-button"), cameraToggle: byId("camera-toggle"), capture: byId("capture-button"), cameraStatus: byId("camera-status"),
         resultEmpty: byId("result-empty"), resultContent: byId("result-content"), resultClass: byId("result-class"), resultMeta: byId("result-meta"),
-        decision: byId("decision-pill"), probabilities: byId("probabilities"), validation: byId("current-validation"),
+        decision: byId("decision-pill"), probabilities: byId("probabilities"), description: byId("result-description"), validation: byId("current-validation"),
         history: byId("history-body"), toast: byId("toast")
       };
+
+      function t(key, values = {}) {
+        const dictionary = translations[state.language] || translations.en;
+        const template = dictionary[key] || translations.en[key] || key;
+        return template.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+      }
+
+      function classLabel(className) {
+        return t(`class_${className}`);
+      }
+
+      function setLanguage(language) {
+        state.language = language === "pt-PT" ? "pt-PT" : "en";
+        document.documentElement.lang = state.language;
+        document.title = t("pageTitle");
+        document.querySelectorAll("[data-i18n]").forEach(node => {
+          node.textContent = t(node.dataset.i18n);
+        });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach(node => {
+          node.setAttribute("aria-label", t(node.dataset.i18nAriaLabel));
+        });
+        document.querySelectorAll("[data-i18n-attr]").forEach(node => {
+          node.dataset.i18nAttr.split(",").forEach(entry => {
+            const [attribute, key] = entry.split(":");
+            node.setAttribute(attribute, t(key));
+          });
+        });
+        document.querySelectorAll("[data-class]").forEach(node => {
+          node.textContent = classLabel(node.dataset.class);
+        });
+        byId("language-select").value = state.language;
+        renderProfiles();
+        renderDashboard();
+        renderHistory();
+        const current = state.currentPieceId && findRecord(state.currentPieceId);
+        if (current) showCurrentResult(current);
+        else updateClassifyButton();
+      }
 
       function escapeHtml(value) {
         return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -442,10 +806,26 @@
         return PROFILES.find(profile => profile.id === el.reference.value) || PROFILES[0];
       }
 
+      function profileCustomer(profile) {
+        return state.language === "pt-PT" ? profile.customer.replace("Customer", "Cliente") : profile.customer;
+      }
+
+      function profileGarment(profile) {
+        if (state.language !== "pt-PT") return profile.garment;
+        const garments = {
+          "Merino crewneck": "Camisola de gola redonda em merino",
+          "Cotton cable-knit": "Camisola de malha entrançada em algodão",
+          "Cashmere V-neck": "Camisola de decote em V em caxemira"
+        };
+        return garments[profile.garment] || profile.garment;
+      }
+
       function renderProfiles() {
-        el.reference.innerHTML = PROFILES.map(profile => `<option value="${profile.id}">${profile.id} · ${profile.customer}</option>`).join("");
+        const selectedReference = el.reference.value;
+        el.reference.innerHTML = PROFILES.map(profile => `<option value="${profile.id}">${profile.id} · ${escapeHtml(profileCustomer(profile))}</option>`).join("");
+        if (PROFILES.some(profile => profile.id === selectedReference)) el.reference.value = selectedReference;
         const cards = byId("qr-cards");
-        cards.innerHTML = PROFILES.map(profile => `<article class="qr-card"><div class="qr-code" id="qr-${profile.id}"></div><strong>${profile.id}</strong><small>${profile.customer}</small><button class="button select-reference" type="button" data-reference="${profile.id}">Select reference</button></article>`).join("");
+        cards.innerHTML = PROFILES.map(profile => `<article class="qr-card"><div class="qr-code" id="qr-${profile.id}"></div><strong>${profile.id}</strong><small>${escapeHtml(profileCustomer(profile))}</small><button class="button select-reference" type="button" data-reference="${profile.id}">${t("selectRefButton")}</button></article>`).join("");
         PROFILES.forEach(profile => {
           const target = byId(`qr-${profile.id}`);
           if (window.QRCode) new QRCode(target, { text: profile.id, width: 82, height: 82, colorDark: "#17231f", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
@@ -456,90 +836,36 @@
 
       function updateProfile() {
         const profile = selectedProfile();
-        el.customer.textContent = profile.customer;
-        el.garment.textContent = profile.garment;
-        el.profileDefects.innerHTML = profile.defects.map(defect => `<span class="tag">${defect}</span>`).join("");
-      }
-
-      function setModelStatus(loaded, detail) {
-        el.modelStatus.textContent = loaded ? "Model loaded" : "Waiting for files";
-        el.modelDetail.textContent = detail;
-        el.modelIcon.classList.toggle("ready", loaded);
-        el.modelFileLabel.hidden = loaded;
-        el.retryModel.hidden = loaded;
-        if (loaded) {
-          el.modelError.hidden = true;
-          el.modelError.textContent = "";
-        }
-        updateClassifyButton();
+        el.customer.textContent = profileCustomer(profile);
+        el.garment.textContent = profileGarment(profile);
+        el.profileDefects.innerHTML = profile.defects.map(defect => `<span class="tag">${classLabel(defect)}</span>`).join("");
       }
 
       function updateClassifyButton() {
-        el.classify.disabled = !state.model || !state.activeSource || state.loading;
-        el.classify.textContent = state.loading ? "Classifying…" : "Classify garment";
+        el.classify.disabled = !state.activeSource || state.loading;
+        el.classify.setAttribute("aria-busy", String(state.loading));
+        el.newInspection.hidden = state.activeSource !== el.imagePreview;
+        el.newInspection.disabled = state.loading;
+        el.classify.innerHTML = state.loading
+          ? `<span class="loading-spinner" aria-hidden="true"></span> ${t("analyzing")}`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg><span>${t("analyzeGarment")}</span>`;
       }
 
-      async function loadLocalModel() {
-        if (!window.tmImage) {
-          setModelStatus(false, "TensorFlow.js / Teachable Machine could not be loaded. Check your internet connection, then retry or load the files manually.");
-          el.modelError.textContent = "The model libraries are unavailable. Check your internet connection and retry.";
-          el.modelError.hidden = false;
-          return;
-        }
-        state.loading = true;
-        el.modelError.hidden = true;
-        setModelStatus(false, "Loading local model files…");
-        try {
-          state.model = await tmImage.load("./model.json", "./metadata.json");
-          setModelStatus(true, "Loaded from ./model.json and ./metadata.json");
-          el.modelError.hidden = true;
-        } catch (error) {
-          state.model = null;
-          setModelStatus(false, "Local model unavailable. Choose model.json, metadata.json and weights.bin to load manually.");
-          el.modelError.textContent = "Local model not found or could not be loaded. Upload all three files, or serve this folder over HTTP.";
-          el.modelError.hidden = false;
-        } finally {
-          state.loading = false;
-          updateClassifyButton();
-        }
-      }
-
-      async function loadManualModel(files) {
-        const fileList = Array.from(files);
-        const modelFile = fileList.find(file => file.name.toLowerCase() === "model.json");
-        const metadataFile = fileList.find(file => file.name.toLowerCase() === "metadata.json");
-        const weightsFile = fileList.find(file => file.name.toLowerCase().endsWith(".bin"));
-        if (!modelFile || !metadataFile || !weightsFile) {
-          setModelStatus(false, "Select model.json, metadata.json and weights.bin together.");
-          el.modelError.textContent = "Select all three files from the same Teachable Machine export.";
-          el.modelError.hidden = false;
-          el.modelFileLabel.hidden = false;
-          return;
-        }
-        if (!window.tmImage || typeof tmImage.loadFromFiles !== "function") {
-          setModelStatus(false, "The Teachable Machine library is unavailable. Check your internet connection and retry.");
-          el.modelError.textContent = "The model libraries are unavailable. Check your internet connection and retry.";
-          el.modelError.hidden = false;
-          el.modelFileLabel.hidden = false;
-          return;
-        }
-        state.loading = true;
-        el.modelError.hidden = true;
-        setModelStatus(false, "Loading selected model files…");
-        try {
-          state.model = await tmImage.loadFromFiles(modelFile, weightsFile, metadataFile);
-          setModelStatus(true, "Loaded from selected local files");
-          el.modelError.hidden = true;
-        } catch (error) {
-          state.model = null;
-          setModelStatus(false, "Could not load these model files. Verify they belong to the same Teachable Machine export.");
-          el.modelError.textContent = "Could not load these files. Verify they belong to the same Teachable Machine export.";
-          el.modelError.hidden = false;
-          el.modelFileLabel.hidden = false;
-        } finally {
-          state.loading = false;
-          updateClassifyButton();
-        }
+      async function getImagePayload() {
+        const source = state.activeSource;
+        const width = source === el.imagePreview ? source.naturalWidth : source.videoWidth || source.width;
+        const height = source === el.imagePreview ? source.naturalHeight : source.videoHeight || source.height;
+        if (!width || !height) throw new Error(t("imageNotReady"));
+        const scale = Math.min(1, 2048 / Math.max(width, height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+        const [header, imageBase64] = dataUrl.split(",");
+        const mimeType = header.match(/^data:(.*?);base64$/)?.[1];
+        if (!mimeType || !imageBase64) throw new Error(t("imagePrepareFailed"));
+        return { imageBase64, mimeType };
       }
 
       function setActiveSource(source) {
@@ -547,11 +873,40 @@
         updateClassifyButton();
       }
 
+      function resetCurrentResult() {
+        state.currentPieceId = null;
+        el.resultEmpty.hidden = false;
+        el.resultContent.hidden = true;
+        el.resultClass.textContent = "—";
+        el.resultMeta.textContent = "—";
+        el.decision.textContent = t("waiting");
+        el.decision.className = "decision-pill";
+        el.probabilities.innerHTML = "";
+        el.description.hidden = true;
+        el.description.textContent = "";
+        el.validation.hidden = true;
+        el.validation.innerHTML = "";
+      }
+
+      function resetImage() {
+        if (state.loading) return;
+        el.imageFile.value = "";
+        const objectUrl = el.imagePreview.dataset.objectUrl;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        delete el.imagePreview.dataset.objectUrl;
+        el.imagePreview.onload = null;
+        el.imagePreview.removeAttribute("src");
+        el.imagePreview.classList.remove("visible");
+        el.uploadContent.hidden = false;
+        resetCurrentResult();
+        setActiveSource(null);
+      }
+
       function stopCamera() {
         if (state.stream) state.stream.getTracks().forEach(track => track.stop());
         state.stream = null;
         el.video.srcObject = null;
-        el.cameraToggle.textContent = "Start camera";
+        el.cameraToggle.textContent = t("startCamera");
         el.capture.disabled = true;
       }
 
@@ -586,29 +941,44 @@
         return "review";
       }
 
+      function decisionLabel(decision) {
+        if (decision === "Conforming") return t("resultOk");
+        if (decision === "Non-conforming") return t("resultRejected");
+        return t("resultReview");
+      }
+
+      function validatorLabel(validator) {
+        if (validator === "System") return t("system");
+        if (validator === "Operator") return t("operator");
+        if (validator === "Operator pending") return t("operatorPending");
+        return validator;
+      }
+
       function makeDefectOptions(selected = "") {
-        return `<option value="">Select defect</option>${DEFECTS.map(defect => `<option value="${defect}" ${selected === defect ? "selected" : ""}>${defect}</option>`).join("")}`;
+        return `<option value="">${t("defectSelect")}</option>${DEFECTS.map(defect => `<option value="${defect}" ${selected === defect ? "selected" : ""}>${classLabel(defect)}</option>`).join("")}`;
       }
 
       function showCurrentResult(record) {
         el.resultEmpty.hidden = true;
         el.resultContent.hidden = false;
-        el.resultClass.textContent = `AI class: ${record.classe_ai}`;
-        el.resultMeta.textContent = `${record.piece_id} · ${record.confidenza.toFixed(1)}% confidence · ${record.confidence_band} · ${record.durata_ms} ms`;
-        el.decision.textContent = record.decisione_finale;
+        el.resultClass.textContent = `${t("aiClassLabel")}: ${classLabel(record.classe_ai)}`;
+        el.resultMeta.textContent = `${record.piece_id} · ${record.confidenza.toFixed(1)}% ${t("confidenceLabel")} · ${t(record.confidence_band)} · ${record.durata_ms} ms`;
+        el.decision.textContent = record.decisione_finale === "Conforming"
+          ? t("resultOk")
+          : record.decisione_finale === "Non-conforming" ? t("resultRejected") : t("resultReview");
         el.decision.className = `decision-pill ${decisionStyle(record.decisione_finale)}`;
-        el.probabilities.innerHTML = CLASSES.map(className => {
-          const probability = record.probabilities[className] || 0;
-          return `<div class="prob-row"><span class="prob-label">${className}</span><span class="prob-track"><span class="prob-fill" style="display:block;width:${Math.min(100, probability)}%"></span></span><span class="prob-value">${probability.toFixed(1)}%</span></div>`;
-        }).join("");
+        el.description.innerHTML = `<strong>${t("technicalDescription")}</strong>${escapeHtml(record.descrizione)}`;
+        el.description.hidden = false;
+        const probability = record.confidenza;
+        el.probabilities.innerHTML = `<div class="prob-row"><span class="prob-label">${classLabel(record.classe_ai)}</span><span class="prob-track"><span class="prob-fill" style="display:block;width:${probability}%"></span></span><span class="prob-value">${probability.toFixed(1)}%</span></div>`;
         renderCurrentValidation(record);
       }
 
       function renderCurrentValidation(record) {
-        const pending = record && record.decisione_finale === "Dubbio - Richiesta validazione operatore";
+        const pending = record && record.decisione_finale === "Review required";
         el.validation.hidden = !pending;
         if (!pending) return;
-        el.validation.innerHTML = `<p>Operator review required</p><div class="validation-controls"><button class="button primary" data-validate="conforming" data-piece-id="${record.piece_id}" type="button">Validate as Conforming</button><select class="field defect-select" aria-label="Defect type for non-conforming validation">${makeDefectOptions()}</select><button class="button reject" data-validate="nonconforming" data-piece-id="${record.piece_id}" type="button">Validate as Non-conforming</button></div>`;
+        el.validation.innerHTML = `<p>${t("operatorReviewRequired")}</p><div class="validation-controls"><button class="button primary" data-validate="conforming" data-piece-id="${record.piece_id}" type="button">${t("validateConforming")}</button><select class="field defect-select" aria-label="${t("defectTypeLabel")}">${makeDefectOptions()}</select><button class="button reject" data-validate="nonconforming" data-piece-id="${record.piece_id}" type="button">${t("validateNonConforming")}</button></div>`;
       }
 
       function findRecord(pieceId) {
@@ -617,9 +987,9 @@
 
       function validateRecord(pieceId, decision, defect) {
         const record = findRecord(pieceId);
-        if (!record || record.decisione_finale !== "Dubbio - Richiesta validazione operatore") return;
+        if (!record || record.decisione_finale !== "Review required") return;
         if (decision === "Non-conforming" && !DEFECTS.includes(defect)) {
-          showToast("Select the confirmed defect before validating.");
+          showToast(t("confirmDefect"));
           return;
         }
         record.decisione_finale = decision;
@@ -642,16 +1012,16 @@
 
       function renderHistory() {
         if (!state.inspections.length) {
-          el.history.innerHTML = '<tr><td class="empty-row" colspan="8">No inspections yet. Classify a garment to begin your event log.</td></tr>';
+          el.history.innerHTML = `<tr><td class="empty-row" colspan="9">${t("emptyHistory")}</td></tr>`;
           return;
         }
         el.history.innerHTML = state.inspections.slice().reverse().map(record => {
-          const pending = record.decisione_finale === "Dubbio - Richiesta validazione operatore";
-          const timestamp = new Date(record.timestamp).toLocaleString();
+          const pending = record.decisione_finale === "Review required";
+          const timestamp = new Date(record.timestamp).toLocaleString(state.language);
           const action = pending
-            ? `<div class="table-validation"><select class="field" aria-label="Defect type for ${record.piece_id}">${makeDefectOptions()}</select><button class="button primary" data-validate="conforming" data-piece-id="${record.piece_id}" type="button">Conforming</button><button class="button reject" data-validate="nonconforming" data-piece-id="${record.piece_id}" type="button">Reject</button></div>`
-            : '<span class="muted">—</span>';
-          return `<tr><td><strong>${escapeHtml(record.piece_id)}</strong></td><td class="muted">${escapeHtml(timestamp)}</td><td>${escapeHtml(record.riferimento)}</td><td>${escapeHtml(record.classe_ai)}</td><td>${record.confidenza.toFixed(1)}%</td><td><span class="table-result ${decisionStyle(record.decisione_finale)}">${escapeHtml(record.decisione_finale)}</span></td><td>${escapeHtml(record.validato_da)}</td><td>${action}</td></tr>`;
+            ? `<div class="table-validation"><select class="field" aria-label="${t("defectForPiece", { pieceId: record.piece_id })}">${makeDefectOptions()}</select><button class="button primary" data-validate="conforming" data-piece-id="${record.piece_id}" type="button">${t("validateConforming")}</button><button class="button reject" data-validate="nonconforming" data-piece-id="${record.piece_id}" type="button">${t("validateNonConforming")}</button></div>`
+            : `<span class="muted">—</span>`;
+          return `<tr><td><strong>${escapeHtml(record.piece_id)}</strong></td><td class="muted">${escapeHtml(timestamp)}</td><td>${escapeHtml(record.riferimento)}</td><td>${classLabel(record.classe_ai)}</td><td>${record.confidenza.toFixed(1)}%</td><td>${escapeHtml(record.descrizione)}</td><td><span class="table-result ${decisionStyle(record.decisione_finale)}">${decisionLabel(record.decisione_finale)}</span></td><td>${validatorLabel(record.validato_da)}</td><td>${action}</td></tr>`;
         }).join("");
       }
 
@@ -669,7 +1039,9 @@
         const threshold = Number(el.alertThreshold.value);
         const alert = Number.isFinite(threshold) && percentage > threshold && total > 0;
         byId("alert-banner").classList.toggle("visible", alert);
-        byId("alert-copy").textContent = alert ? `${percentage.toFixed(1)}% of inspected pieces are non-conforming, above the ${threshold}% threshold.` : "";
+        byId("alert-copy").textContent = alert
+          ? t("alertCopy", { percentage: percentage.toFixed(1), threshold })
+          : "";
       }
 
       function newPieceId() {
@@ -678,26 +1050,33 @@
       }
 
       async function classify() {
-        if (!state.model || !state.activeSource || state.loading) return;
+        if (!state.activeSource || state.loading) return;
         state.loading = true;
         updateClassifyButton();
         const startedAt = performance.now();
         try {
-          const predictions = await state.model.predict(state.activeSource);
-          const duration = Math.max(0, Math.round(performance.now() - startedAt));
-          const probabilities = Object.fromEntries(CLASSES.map(className => [className, 0]));
-          predictions.forEach((prediction, index) => {
-            const label = CLASSES.includes(prediction.className) ? prediction.className : (CLASSES[index] || "");
-            if (label) probabilities[label] = Math.max(0, Math.min(100, prediction.probability * 100));
+          const image = await getImagePayload();
+          const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...image, language: state.language })
           });
-          const winner = CLASSES.reduce((best, className) => probabilities[className] > probabilities[best] ? className : best, CLASSES[0]);
-          const confidence = probabilities[winner];
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || t("classificationFailed"));
+          if (!CLASSES.includes(result.classe) || typeof result.confidenza !== "number" ||
+            !Number.isFinite(result.confidenza) || result.confidenza < 0 || result.confidenza > 100 ||
+            typeof result.descrizione !== "string") {
+            throw new Error(t("invalidAnalysis"));
+          }
+          const duration = Math.max(0, Math.round(performance.now() - startedAt));
+          const winner = result.classe;
+          const confidence = result.confidenza;
           const automaticThreshold = Math.min(100, Math.max(1, Number(el.autoThreshold.value) || 85));
           const reviewThreshold = Math.min(99, Math.max(0, Number(el.reviewThreshold.value) || 0));
           const confidenceBand = confidence >= automaticThreshold
-            ? "Automatic decision"
-            : confidence < reviewThreshold ? "Low-confidence review" : "Operator review";
-          let decision = "Dubbio - Richiesta validazione operatore";
+            ? "automaticDecision"
+            : confidence < reviewThreshold ? "lowConfidenceReview" : "operatorReview";
+          let decision = "Review required";
           let validator = "Operator pending";
           let defectType = "";
           if (confidence >= automaticThreshold) {
@@ -713,12 +1092,12 @@
             cliente: profile.customer,
             classe_ai: winner,
             confidenza: confidence,
+            descrizione: result.descrizione,
             decisione_finale: decision,
             validato_da: validator,
             durata_ms: duration,
             confidence_band: confidenceBand,
-            defect_type: defectType,
-            probabilities
+            defect_type: defectType
           };
           state.inspections.push(record);
           state.currentPieceId = record.piece_id;
@@ -726,7 +1105,10 @@
           renderHistory();
           renderDashboard();
         } catch (error) {
-          showToast("Classification failed. Check the image and model, then try again.");
+          const message = error instanceof TypeError || error instanceof SyntaxError
+            ? t("classificationFailed")
+            : error.message || t("classificationFailed");
+          showToast(message);
         } finally {
           state.loading = false;
           updateClassifyButton();
@@ -739,25 +1121,52 @@
       }
 
       function createCsv() {
-        const columns = ["Case_ID", "Activity", "Timestamp", "Resource", "Item", "Customer", "Confidence", "Result"];
+        const columns = [
+          t("pieceId"),
+          t("csvActivity"),
+          t("timestamp"),
+          t("resource"),
+          t("reference"),
+          t("customer"),
+          t("confidence"),
+          t("aiClass"),
+          t("description"),
+          t("finalDecision")
+        ];
         const rows = state.inspections.map(record => [
           record.piece_id,
-          "QC Inspection",
+          t("csvActivity"),
           record.timestamp,
-          record.validato_da,
+          validatorLabel(record.validato_da),
           record.riferimento,
-          record.cliente,
+          profileCustomer(PROFILES.find(profile => profile.id === record.riferimento) || { customer: record.cliente }),
           `${record.confidenza.toFixed(1)}%`,
-          record.decisione_finale
+          classLabel(record.classe_ai),
+          record.descrizione,
+          decisionLabel(record.decisione_finale)
         ]);
         return [columns, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+      }
+
+      function downloadCsv() {
+        const blob = new Blob(["\uFEFF", createCsv()], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `smarttextile-qc-${new Date().toISOString().slice(0, 10)}.csv`;
+        link.hidden = true;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(state.inspections.length ? t("downloaded") : t("downloadEmpty"));
       }
 
       async function copyCsv() {
         const csv = createCsv();
         try {
           await navigator.clipboard.writeText(csv);
-          showToast(state.inspections.length ? "Inspection CSV copied to clipboard." : "CSV header copied; no inspections yet.");
+          showToast(state.inspections.length ? t("copied") : t("copiedEmpty"));
         } catch (error) {
           const textarea = document.createElement("textarea");
           textarea.value = csv;
@@ -768,25 +1177,31 @@
           textarea.select();
           const copied = document.execCommand("copy");
           textarea.remove();
-          showToast(copied ? "Inspection CSV copied to clipboard." : "Clipboard access is unavailable in this browser.");
+          showToast(copied ? t("copied") : t("clipboardUnavailable"));
         }
       }
 
       el.reference.addEventListener("change", updateProfile);
+      byId("language-select").addEventListener("change", event => setLanguage(event.target.value));
+      document.querySelectorAll(".flow-step").forEach(step => {
+        step.addEventListener("click", () => {
+          document.querySelectorAll(".flow-step").forEach(item => item.classList.toggle("active", item === step));
+        });
+      });
       byId("qr-cards").addEventListener("click", event => {
         const button = event.target.closest(".select-reference");
         if (!button) return;
         el.reference.value = button.dataset.reference;
         updateProfile();
-        showToast(`${button.dataset.reference} selected.`);
+        showToast(t("selectedToast", { reference: button.dataset.reference }));
       });
       byId("print-qr").addEventListener("click", () => window.print());
-      el.retryModel.addEventListener("click", loadLocalModel);
-      el.modelFiles.addEventListener("change", event => loadManualModel(event.target.files));
       el.uploadTab.addEventListener("click", () => selectMode("upload"));
       el.cameraTab.addEventListener("click", () => selectMode("camera"));
       el.classify.addEventListener("click", classify);
+      el.newInspection.addEventListener("click", resetImage);
       el.alertThreshold.addEventListener("input", renderDashboard);
+      byId("download-csv").addEventListener("click", downloadCsv);
       byId("copy-csv").addEventListener("click", copyCsv);
       attachValidationHandler(el.validation);
       attachValidationHandler(el.history);
@@ -794,8 +1209,10 @@
       el.imageFile.addEventListener("change", () => {
         const file = el.imageFile.files && el.imageFile.files[0];
         if (!file) return;
-        if (!file.type.startsWith("image/")) {
-          showToast("Choose a valid image file.");
+        const supportedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+        if (!supportedTypes.includes(file.type.toLowerCase())) {
+          setActiveSource(null);
+          showToast(t("chooseImage"));
           return;
         }
         const previousUrl = el.imagePreview.dataset.objectUrl;
@@ -814,17 +1231,21 @@
       const uploadBox = byId("upload-box");
       ["dragenter", "dragover"].forEach(type => uploadBox.addEventListener(type, event => {
         event.preventDefault();
-        uploadBox.style.borderColor = "#157357";
-        uploadBox.style.background = "#f3faf6";
+        event.stopPropagation();
+        uploadBox.style.borderColor = "#49c18c";
+        uploadBox.style.background = "#18241c";
       }));
       ["dragleave", "drop"].forEach(type => uploadBox.addEventListener(type, event => {
         event.preventDefault();
+        event.stopPropagation();
         uploadBox.style.borderColor = "";
         uploadBox.style.background = "";
       }));
       uploadBox.addEventListener("drop", event => {
-        const file = Array.from(event.dataTransfer.files).find(item => item.type.startsWith("image/"));
-        if (!file) return showToast("Drop a valid image file.");
+        event.preventDefault();
+        event.stopPropagation();
+        const file = Array.from(event.dataTransfer.files).find(item => ["image/jpeg", "image/png", "image/webp", "image/gif"].includes(item.type.toLowerCase()));
+        if (!file) return showToast(t("dropValidImage"));
         const transfer = new DataTransfer();
         transfer.items.add(file);
         el.imageFile.files = transfer.files;
@@ -834,12 +1255,12 @@
       el.cameraToggle.addEventListener("click", async () => {
         if (state.stream) {
           stopCamera();
-          el.cameraStatus.textContent = "Camera stopped.";
+          el.cameraStatus.textContent = t("cameraStopped");
           setActiveSource(null);
           return;
         }
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          el.cameraStatus.textContent = "Webcam unavailable. Use HTTPS or localhost and check browser support.";
+          el.cameraStatus.textContent = t("webcamUnavailable");
           return;
         }
         try {
@@ -848,12 +1269,12 @@
           el.video.classList.add("visible");
           el.canvas.classList.remove("visible");
           byId("camera-placeholder").hidden = true;
-          el.cameraToggle.textContent = "Stop camera";
+          el.cameraToggle.textContent = t("stopCamera");
           el.capture.disabled = false;
-          el.cameraStatus.textContent = "Camera ready.";
+          el.cameraStatus.textContent = t("cameraReady");
           el.video.onloadedmetadata = () => setActiveSource(el.video);
         } catch (error) {
-          el.cameraStatus.textContent = "Camera permission denied or no camera found.";
+          el.cameraStatus.textContent = t("cameraDenied");
         }
       });
 
@@ -864,7 +1285,7 @@
         el.canvas.getContext("2d").drawImage(el.video, 0, 0, el.canvas.width, el.canvas.height);
         el.canvas.classList.add("visible");
         el.video.classList.remove("visible");
-        el.cameraStatus.textContent = "Frame captured. Classify when ready.";
+        el.cameraStatus.textContent = t("frameCaptured");
         setActiveSource(el.canvas);
       });
 
@@ -877,9 +1298,7 @@
         if (objectUrl) URL.revokeObjectURL(objectUrl);
       });
 
-      renderProfiles();
-      renderDashboard();
-      loadLocalModel();
+      setLanguage("en");
     })();
   </script>
 </body>
