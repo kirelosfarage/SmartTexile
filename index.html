@@ -408,6 +408,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg>
               <span data-i18n="analyzeGarment">Analyze garment</span>
             </button>
+            <button id="new-inspection-button" class="button" type="button" hidden data-i18n="changeImage">Change image</button>
             <button id="camera-toggle" class="button" type="button" hidden data-i18n="startCamera">Start camera</button>
             <button id="capture-button" class="button" type="button" hidden disabled data-i18n="captureFrame">Capture frame</button>
             <span id="camera-status" class="camera-status" role="status"></span>
@@ -520,6 +521,7 @@
           capturedImage: "Captured webcam image",
           analyzeGarment: "Analyze garment",
           analyzing: "Analyzing with Gemini…",
+          changeImage: "Change image",
           startCamera: "Start camera",
           stopCamera: "Stop camera",
           captureFrame: "Capture frame",
@@ -647,6 +649,7 @@
           capturedImage: "Imagem captada pela câmara",
           analyzeGarment: "Analisar peça",
           analyzing: "A analisar com o Gemini…",
+          changeImage: "Mudar imagem",
           startCamera: "Iniciar câmara",
           stopCamera: "Parar câmara",
           captureFrame: "Captar imagem",
@@ -751,7 +754,7 @@
         autoThreshold: byId("auto-threshold"), reviewThreshold: byId("review-threshold"), alertThreshold: byId("alert-threshold"),
         uploadTab: byId("upload-tab"), cameraTab: byId("camera-tab"), uploadPanel: byId("upload-panel"), cameraPanel: byId("camera-panel"),
         uploadContent: byId("upload-content"), imageFile: byId("image-file"), imagePreview: byId("image-preview"), video: byId("camera-video"), canvas: byId("capture-canvas"),
-        classify: byId("classify-button"), cameraToggle: byId("camera-toggle"), capture: byId("capture-button"), cameraStatus: byId("camera-status"),
+        classify: byId("classify-button"), newInspection: byId("new-inspection-button"), cameraToggle: byId("camera-toggle"), capture: byId("capture-button"), cameraStatus: byId("camera-status"),
         resultEmpty: byId("result-empty"), resultContent: byId("result-content"), resultClass: byId("result-class"), resultMeta: byId("result-meta"),
         decision: byId("decision-pill"), probabilities: byId("probabilities"), description: byId("result-description"), validation: byId("current-validation"),
         history: byId("history-body"), toast: byId("toast")
@@ -841,6 +844,8 @@
       function updateClassifyButton() {
         el.classify.disabled = !state.activeSource || state.loading;
         el.classify.setAttribute("aria-busy", String(state.loading));
+        el.newInspection.hidden = state.activeSource !== el.imagePreview;
+        el.newInspection.disabled = state.loading;
         el.classify.innerHTML = state.loading
           ? `<span class="loading-spinner" aria-hidden="true"></span> ${t("analyzing")}`
           : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg><span>${t("analyzeGarment")}</span>`;
@@ -866,6 +871,35 @@
       function setActiveSource(source) {
         state.activeSource = source;
         updateClassifyButton();
+      }
+
+      function resetCurrentResult() {
+        state.currentPieceId = null;
+        el.resultEmpty.hidden = false;
+        el.resultContent.hidden = true;
+        el.resultClass.textContent = "—";
+        el.resultMeta.textContent = "—";
+        el.decision.textContent = t("waiting");
+        el.decision.className = "decision-pill";
+        el.probabilities.innerHTML = "";
+        el.description.hidden = true;
+        el.description.textContent = "";
+        el.validation.hidden = true;
+        el.validation.innerHTML = "";
+      }
+
+      function resetImage() {
+        if (state.loading) return;
+        el.imageFile.value = "";
+        const objectUrl = el.imagePreview.dataset.objectUrl;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        delete el.imagePreview.dataset.objectUrl;
+        el.imagePreview.onload = null;
+        el.imagePreview.removeAttribute("src");
+        el.imagePreview.classList.remove("visible");
+        el.uploadContent.hidden = false;
+        resetCurrentResult();
+        setActiveSource(null);
       }
 
       function stopCamera() {
@@ -1165,6 +1199,7 @@
       el.uploadTab.addEventListener("click", () => selectMode("upload"));
       el.cameraTab.addEventListener("click", () => selectMode("camera"));
       el.classify.addEventListener("click", classify);
+      el.newInspection.addEventListener("click", resetImage);
       el.alertThreshold.addEventListener("input", renderDashboard);
       byId("download-csv").addEventListener("click", downloadCsv);
       byId("copy-csv").addEventListener("click", copyCsv);
@@ -1196,15 +1231,19 @@
       const uploadBox = byId("upload-box");
       ["dragenter", "dragover"].forEach(type => uploadBox.addEventListener(type, event => {
         event.preventDefault();
+        event.stopPropagation();
         uploadBox.style.borderColor = "#49c18c";
         uploadBox.style.background = "#18241c";
       }));
       ["dragleave", "drop"].forEach(type => uploadBox.addEventListener(type, event => {
         event.preventDefault();
+        event.stopPropagation();
         uploadBox.style.borderColor = "";
         uploadBox.style.background = "";
       }));
       uploadBox.addEventListener("drop", event => {
+        event.preventDefault();
+        event.stopPropagation();
         const file = Array.from(event.dataTransfer.files).find(item => ["image/jpeg", "image/png", "image/webp", "image/gif"].includes(item.type.toLowerCase()));
         if (!file) return showToast(t("dropValidImage"));
         const transfer = new DataTransfer();
