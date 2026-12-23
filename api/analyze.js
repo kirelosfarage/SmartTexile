@@ -5,49 +5,96 @@ function sendJson(res, status, payload) {
   res.status(status).json(payload);
 }
 
+const API_ERRORS = {
+  en: {
+    method: "Method not allowed.",
+    contentType: "Content-Type must be application/json.",
+    body: "A JSON object is required.",
+    image: "Provide a base64 image and a supported image mimeType.",
+    imageSize: "The image payload is invalid or too large.",
+    language: "Language must be en or pt-PT.",
+    apiKey: "Gemini API is not configured.",
+    analyze: "Gemini could not analyze the image.",
+    empty: "Gemini returned an empty analysis.",
+    invalid: "Gemini returned an invalid analysis.",
+    schema: "Gemini returned an analysis outside the required schema.",
+    network: "Unable to reach Gemini for image analysis."
+  },
+  "pt-PT": {
+    method: "Método não permitido.",
+    contentType: "O tipo de conteúdo tem de ser application/json.",
+    body: "É necessário um objeto JSON.",
+    image: "Indique uma imagem em base64 e um mimeType de imagem suportado.",
+    imageSize: "O conteúdo da imagem é inválido ou demasiado grande.",
+    language: "O idioma tem de ser en ou pt-PT.",
+    apiKey: "A API do Gemini não está configurada.",
+    analyze: "Não foi possível analisar a imagem com o Gemini.",
+    empty: "O Gemini devolveu uma análise vazia.",
+    invalid: "O Gemini devolveu uma análise inválida.",
+    schema: "O Gemini devolveu uma análise fora do esquema exigido.",
+    network: "Não foi possível contactar o Gemini para analisar a imagem."
+  }
+};
+
 module.exports = async function analyze(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return sendJson(res, 405, { error: "Method not allowed." });
+    return sendJson(res, 405, { error: API_ERRORS.en.method });
   }
 
   const contentType = req.headers?.["content-type"]?.split(";")[0].trim().toLowerCase();
   if (contentType !== "application/json") {
-    return sendJson(res, 415, { error: "Content-Type must be application/json." });
+    return sendJson(res, 415, { error: API_ERRORS.en.contentType });
   }
 
   const body = req.body;
   if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return sendJson(res, 400, { error: "A JSON object is required." });
+    return sendJson(res, 400, { error: API_ERRORS.en.body });
   }
 
   const { imageBase64, mimeType } = body;
+  const language = body.language === undefined ? "en" : body.language;
+  if (language !== "en" && language !== "pt-PT") {
+    return sendJson(res, 400, { error: API_ERRORS.en.language });
+  }
+  const errors = API_ERRORS[language];
   if (
     typeof imageBase64 !== "string" ||
     !imageBase64.trim() ||
     typeof mimeType !== "string" ||
     !IMAGE_MIME_TYPES.has(mimeType.toLowerCase())
   ) {
-    return sendJson(res, 400, { error: "Provide a base64 image and a supported image mimeType." });
+    return sendJson(res, 400, { error: errors.image });
   }
 
   if (imageBase64.length > 5_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
-    return sendJson(res, 400, { error: "The image payload is invalid or too large." });
+    return sendJson(res, 400, { error: errors.imageSize });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return sendJson(res, 500, { error: "Gemini API is not configured." });
+    return sendJson(res, 500, { error: errors.apiKey });
   }
 
-  const prompt = [
-    "Esegui il controllo qualità visivo di un capo di maglieria.",
-    "Classifica il capo esattamente in una di queste classi: conforme, mancha, furo, costura_aberta.",
-    "conforme significa capo integro; mancha significa macchia; furo significa foro; costura_aberta significa cucitura aperta.",
-    "Rispondi esclusivamente con un JSON valido: nessun markdown o testo aggiuntivo.",
-    'Usa lo schema: {"classe":"conforme | mancha | furo | costura_aberta","confidenza":numero da 0 a 100,"descrizione":"breve descrizione tecnica del difetto rilevato o conferma che il capo è integro"}.',
-    "La confidenza deve essere un numero percentuale da 0 a 100."
-  ].join(" ");
+  const prompt = language === "pt-PT"
+    ? [
+      "Realiza o controlo de qualidade visual de uma peça de malha.",
+      "Classifica a peça exatamente numa destas quatro classes: conforme, mancha, furo, costura_aberta.",
+      "conforme significa peça intacta; mancha significa nódoa; furo significa buraco; costura_aberta significa costura aberta.",
+      "Escreve o campo descrizione exclusivamente em português europeu (Português de Portugal), sem expressões do português do Brasil, inglês ou italiano.",
+      "Responde exclusivamente com um objeto JSON válido, sem Markdown nem texto adicional.",
+      'Utiliza este esquema: {"classe":"conforme | mancha | furo | costura_aberta","confidenza":número de 0 a 100,"descrizione":"descrição técnica breve do defeito detetado ou confirmação de que a peça está intacta"}.',
+      "A confiança deve ser um valor numérico percentual entre 0 e 100."
+    ].join(" ")
+    : [
+      "Perform a visual quality inspection of this knitted garment.",
+      "Classify it as exactly one of these four classes: conforme, mancha, furo, costura_aberta.",
+      "conforme means intact garment; mancha means stain; furo means hole; costura_aberta means open seam.",
+      "Write the descrizione field exclusively in English. Do not use Portuguese, Brazilian Portuguese, or Italian.",
+      "Respond only with a valid JSON object, with no Markdown or additional text.",
+      'Use this schema: {"classe":"conforme | mancha | furo | costura_aberta","confidenza":number from 0 to 100,"descrizione":"brief technical description of the detected defect or confirmation that the garment is intact"}.',
+      "Confidence must be a numeric percentage from 0 to 100."
+    ].join(" ");
 
   try {
     const response = await fetch(
@@ -86,7 +133,7 @@ module.exports = async function analyze(req, res) {
       const errorMessage = await response.text();
       console.error("Gemini API request failed", response.status, errorMessage);
       return sendJson(res, 502, {
-        error: "Gemini could not analyze the image.",
+        error: errors.analyze,
         details: {
           status: response.status,
           message: errorMessage
@@ -100,14 +147,14 @@ module.exports = async function analyze(req, res) {
       .join("")
       .trim();
     if (!text) {
-      return sendJson(res, 502, { error: "Gemini returned an empty analysis." });
+      return sendJson(res, 502, { error: errors.empty });
     }
 
     let analysis;
     try {
       analysis = JSON.parse(text);
     } catch {
-      return sendJson(res, 502, { error: "Gemini returned an invalid analysis." });
+      return sendJson(res, 502, { error: errors.invalid });
     }
 
     if (
@@ -120,7 +167,7 @@ module.exports = async function analyze(req, res) {
       typeof analysis.descrizione !== "string" ||
       !analysis.descrizione.trim()
     ) {
-      return sendJson(res, 502, { error: "Gemini returned an analysis outside the required schema." });
+      return sendJson(res, 502, { error: errors.schema });
     }
 
     return sendJson(res, 200, {
@@ -129,6 +176,6 @@ module.exports = async function analyze(req, res) {
       descrizione: analysis.descrizione.trim()
     });
   } catch {
-    return sendJson(res, 502, { error: "Unable to reach Gemini for image analysis." });
+    return sendJson(res, 502, { error: errors.network });
   }
 };

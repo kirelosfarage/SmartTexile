@@ -10,4 +10,6 @@ Factory-floor knitwear inspection demo using Gemini Vision, QR garment reference
 
 The Gemini key is read only by `api/analyze.js` on the server and is never included in the frontend. The default automatic decision threshold is 85%; lower-confidence results require operator validation. Analysis uses `gemini-3.5-flash-lite`.
 
+The interface supports English and European Portuguese (PT-PT). The selected language is sent with each analysis request and controls the language of Gemini's technical description.
+
 Run the serverless handler tests with `node --test`.

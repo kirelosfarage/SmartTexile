@@ -60,6 +60,7 @@ test("sends the image to Gemini and returns the validated result", async t => {
     assert.equal(requestBody.generationConfig.responseMimeType, "application/json");
     assert.equal(requestBody.contents[0].parts[1].inlineData.data, "aGVsbG8=");
     assert.equal(requestBody.contents[0].parts[1].inlineData.mimeType, "image/jpeg");
+    assert.match(requestBody.contents[0].parts[0].text, /exclusively in English/);
     assert.deepEqual(requestBody.generationConfig.responseSchema.properties.classe.enum, [
       "conforme",
       "mancha",
@@ -72,7 +73,7 @@ test("sends the image to Gemini and returns the validated result", async t => {
         return {
           candidates: [{
             content: {
-              parts: [{ text: '{"classe":"mancha","confidenza":91,"descrizione":"Macchia localizzata sul pannello."}' }]
+              parts: [{ text: '{"classe":"mancha","confidenza":91,"descrizione":"Dark stain on the front panel."}' }]
             }
           }]
         };
@@ -91,8 +92,53 @@ test("sends the image to Gemini and returns the validated result", async t => {
   assert.deepEqual(res.payload, {
     classe: "mancha",
     confidenza: 91,
-    descrizione: "Macchia localizzata sul pannello."
+    descrizione: "Dark stain on the front panel."
   });
+});
+
+test("asks Gemini for a European Portuguese description when pt-PT is selected", async t => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  const previousFetch = global.fetch;
+  process.env.GEMINI_API_KEY = "test-key";
+  global.fetch = async (_url, options) => {
+    const requestBody = JSON.parse(options.body);
+    const prompt = requestBody.contents[0].parts[0].text;
+    assert.match(prompt, /exclusivamente em português europeu \(Português de Portugal\)/);
+    assert.match(prompt, /sem expressões do português do Brasil, inglês ou italiano/);
+    return {
+      ok: true,
+      async json() {
+        return {
+          candidates: [{
+            content: {
+              parts: [{ text: '{"classe":"conforme","confidenza":95,"descrizione":"A peça está intacta."}' }]
+            }
+          }]
+        };
+      }
+    };
+  };
+  t.after(() => {
+    global.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousKey;
+  });
+
+  const res = createResponse();
+  await analyze(createRequest({
+    body: { imageBase64: "aGVsbG8=", mimeType: "image/jpeg", language: "pt-PT" }
+  }), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.descrizione, "A peça está intacta.");
+});
+
+test("rejects unsupported interface languages", async () => {
+  const res = createResponse();
+  await analyze(createRequest({
+    body: { imageBase64: "aGVsbG8=", mimeType: "image/jpeg", language: "it" }
+  }), res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.payload.error, "Language must be en or pt-PT.");
 });
 
 test("logs and returns the HTTP status and exact Gemini error body", async t => {
@@ -129,6 +175,36 @@ test("logs and returns the HTTP status and exact Gemini error body", async t => 
     }
   });
   assert.deepEqual(loggedErrors, [["Gemini API request failed", 400, googleError]]);
+});
+
+test("localizes the analysis error for pt-PT while keeping provider diagnostics intact", async t => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  const previousFetch = global.fetch;
+  const previousConsoleError = console.error;
+  process.env.GEMINI_API_KEY = "test-key";
+  global.fetch = async () => ({
+    ok: false,
+    status: 404,
+    async text() {
+      return '{"error":{"code":404,"message":"Model not found."}}';
+    }
+  });
+  console.error = () => {};
+  t.after(() => {
+    global.fetch = previousFetch;
+    console.error = previousConsoleError;
+    if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousKey;
+  });
+
+  const res = createResponse();
+  await analyze(createRequest({
+    body: { imageBase64: "aGVsbG8=", mimeType: "image/jpeg", language: "pt-PT" }
+  }), res);
+  assert.equal(res.statusCode, 502);
+  assert.equal(res.payload.error, "Não foi possível analisar a imagem com o Gemini.");
+  assert.equal(res.payload.details.status, 404);
+  assert.equal(res.payload.details.message, '{"error":{"code":404,"message":"Model not found."}}');
 });
 
 test("rejects unsupported image types before calling Gemini", async () => {
